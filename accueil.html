@@ -706,7 +706,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .mystere img { transform: scale(1.12) !important; filter: blur(6px) saturate(0.8); }
   .point-interrogation { position: absolute; inset: 0; display: grid; place-items: center; font: 800 clamp(120px, 18vw, 200px)/1 var(--f-titre); color: #FFF3C4;
     text-shadow: 0 0 4px #fff, 0 0 18px rgba(247, 179, 47, 0.95), 0 0 50px rgba(247, 179, 47, 0.7); animation: gresille 3.5s steps(1) infinite; }
-  /* Korean Crispy (du 4 au 18 nov.) */
+  /* Korean Crispy (du 4 nov. au 1er déc., prolongé) */
   .texte-nouveaute { display: grid; gap: 22px; justify-items: start; }
   .texte-nouveaute > * { margin-top: 0 !important; }
   .texte-nouveaute .composition { width: 100%; max-width: 30em; grid-template-columns: 1fr 1fr; column-gap: 20px; }
@@ -1519,35 +1519,35 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 01</span><span>Midi</span></div>
           <h3>Lundi</h3>
-          <p>Poulet caramel, légumes thaï, nouilles de riz au bouillon</p>
-          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
+          <p>Dodine de pintadeau sauce suprême, risotto à la crème de légumes</p>
+          <div class="ticket-bas"><span class="prix">12,90 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
         <div class="jour" data-jour="2" style="--c:#E5483B"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 02</span><span>Midi</span></div>
           <h3>Mardi</h3>
-          <p>Jarreton de cochon et saucisse aux lentilles</p>
-          <div class="ticket-bas"><span class="prix">12,90 €</span><span class="cachet">Fait maison</span></div>
+          <p>Pomme de terre farcie façon raclette, salade frisée aux lardons</p>
+          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
-        <div class="jour" data-jour="3" style="--c:#4E9F3D"><div class="ticket">
+        <div class="jour ferie" data-jour="3" style="--c:#4E9F3D"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 03</span><span>Midi</span></div>
           <h3>Mercredi</h3>
-          <p>Endives au jambon, pomme purée</p>
-          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
+          <p>Jour férié (11 novembre) : le restaurant est fermé</p>
+          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet">Férié</span></div>
         </div></div>
         <div class="jour" data-jour="4" style="--c:#1E9AA8"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 04</span><span>Midi</span></div>
           <h3>Jeudi</h3>
-          <p>Tête de veau garnie, légumes du bouillon, pommes de terre vapeur, sauce tartare</p>
+          <p>Choucroute garnie, pommes de terre château</p>
           <div class="ticket-bas"><span class="prix">14,50 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
         <div class="jour" data-jour="5" style="--c:#D9418C"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 05</span><span>Midi</span></div>
           <h3>Vendredi</h3>
-          <p>Tourte au butternut, cheddar et champignons</p>
+          <p>Phô aux légumes et œufs mollets</p>
           <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
         </div>
@@ -1594,15 +1594,15 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   })();
   </script>
 
-  <section class="sombre nouveaute grain" id="bientot" data-fin="2026-11-18">
+  <section class="sombre nouveaute grain" id="bientot" data-fin="2026-12-01">
     <div class="cadre">
       <div class="bol revele">
-        <div class="ruban" aria-hidden="true"><span>Nouveau</span></div>
+        <div class="ruban" aria-hidden="true"><span>Prolongé</span></div>
         <img src="img/korean-crispy.jpg" alt="Le Korean Crispy : bol de riz jasmin, poulet karaage, sauces, oignons frits, cébette et sésame" width="720" height="1080" loading="lazy">
         <i class="eclat" style="left: -8px; bottom: 18%" aria-hidden="true"></i><i class="eclat" style="right: 6%; top: 40%; animation-delay: 1.1s" aria-hidden="true"></i>
       </div>
       <div class="revele texte-nouveaute">
-        <span class="badge-nouveau">Nouveauté</span>
+        <span class="badge-nouveau">Prolongé !</span>
         <h2 data-decode>Korean <span>Crispy</span></h2>
         <p class="teaser-texte">Notre bol à la coréenne : du poulet karaage bien croustillant sur un riz jasmin, deux sauces qui se marient à merveille et plein de croquant par-dessus.</p>
         <ul class="composition">
@@ -1617,10 +1617,10 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
         <p class="piquant"><span class="piments" aria-hidden="true"><i class="plein"></i><i class="demi"></i><i></i><i></i><i></i></span>Légèrement épicé</p>
         <div class="nouveaute-pratique"><span>Midi et soir</span><span>Sur place</span><span>À emporter</span></div>
         <div class="date">
-          <div class="calendrier" aria-hidden="true"><small>NOV</small><b>18</b><i>MER</i></div>
-          <p><b>2 semaines seulement</b><br>Du 4 au mercredi 18 novembre, puis il s'en va.</p>
+          <div class="calendrier" aria-hidden="true"><small>DÉC</small><b>1</b><i>MAR</i></div>
+          <p><b>Prolongé jusqu'au 1er décembre</b><br>Vous l'avez adoré : il reste jusqu'au mardi 1er décembre au soir, puis il s'en va.</p>
         </div>
-        <div class="decompte" id="decompte" data-jusqua="2026-11-18T21:00:00" role="timer" aria-live="off">
+        <div class="decompte" id="decompte" data-jusqua="2026-12-01T21:00:00" role="timer" aria-live="off">
           <span class="decompte-titre">Il ne reste plus que</span>
           <div class="decompte-cases">
             <div><b data-u="j">–</b><small>jours</small></div>
@@ -2288,6 +2288,15 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   const coder = (s) => s.replace(/[^\s…:'’,.]/g, auHasard);
   function textes(el) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const n = []; while (w.nextNode()) if (w.currentNode.nodeValue.trim()) n.push(w.currentNode); return n; }
   const bientot = document.getElementById('bientot');
+  // Prolongation du Korean Crispy annoncée par la story du mer. 18 nov. 11 h : avant cette heure, on garde l'ancienne version (à retirer après le 18 nov.)
+  if (bientot && Date.now() < new Date('2026-11-18T11:00:00').getTime()) {
+    bientot.dataset.fin = '2026-11-18';
+    const q = (s) => bientot.querySelector(s);
+    q('.ruban span').textContent = 'Nouveau'; q('.badge-nouveau').textContent = 'Nouveauté';
+    q('.calendrier').innerHTML = '<small>NOV</small><b>18</b><i>MER</i>';
+    q('.date p').innerHTML = '<b>2 semaines seulement</b><br>Du 4 au mercredi 18 novembre, puis il s\'en va.';
+    q('#decompte').dataset.jusqua = '2026-11-18T21:00:00';
+  }
   if (bientot && new Date() > new Date(bientot.dataset.fin + 'T23:59:59')) bientot.hidden = true;
   // Décompte : jours, heures, minutes, secondes jusqu'à la fermeture du dernier jour ; en rouge le dernier jour
   (function decompte() {
