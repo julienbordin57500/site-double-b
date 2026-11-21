@@ -1122,6 +1122,8 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 
   .soiree.grenouille { background: #0F3D2E; color: #F5EEDA; }
   .soiree.grenouille .quand { color: var(--vert); text-shadow: 0 0 10px rgba(140, 211, 74, 0.7); }
+  .soiree.autre { background: linear-gradient(165deg, #4A2418, #2A1510 80%); color: #FBEBDD; }
+  .soiree.autre .quand { color: var(--jaune); }
   .soiree.privat { background: var(--encre); color: var(--texte-nuit); }
   .soiree.privat .quand { color: var(--jaune); }
   .soiree .deco { position: absolute; right: -20px; bottom: -24px; width: 150px; opacity: 0.16; }
@@ -1806,7 +1808,8 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
         <p>Un vendredi, un thème, un menu imaginé pour l'occasion. Toujours sur réservation. Les dates sont annoncées ici et sur nos réseaux.</p>
       </div>
       <div class="soirees">
-        <!-- Soirée datée : data-date="AAAA-MM-JJ" ; le lendemain, la page remet seule « Date à venir » et le texte de data-texte-apres -->
+        <!-- Les dates viennent de soirees.json sur GitHub (agent du dimanche) ; data-date ici = secours si le fichier ne répond pas.
+             Le lendemain d'une soirée, la page remet seule « Date à venir » et le texte de data-texte-apres. -->
         <article class="soiree paella revele" data-date="2026-11-27" data-texte-apres="La grande poêle au milieu de la salle, le safran et les fruits de mer. On vous dit bientôt quand.">
           <span class="date-soiree">Vendredi 27 novembre</span>
           <h3>Soirée paella</h3>
@@ -2299,24 +2302,61 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     q('#decompte').dataset.jusqua = '2026-11-18T21:00:00';
   }
   if (bientot && new Date() > new Date(bientot.dataset.fin + 'T23:59:59')) bientot.hidden = true;
-  // Soirées datées (data-date) : retirées seules le lendemain (retour à « Date à venir »), « Ce soir » le jour même, placées en tête
+  // Soirées : dates lues dans soirees.json sur GitHub (julienbordin57500/site-double-b, tenu par l'agent du dimanche),
+  // sinon celles écrites dans la page (data-date). Une soirée datée se retire seule le lendemain (retour à « Date à venir »),
+  // affiche « Ce soir » le jour même et passe en tête. Un thème sans fenêtre (ex. raclette) en reçoit une, avec son « nom ».
   (function soirees() {
     const grille = document.querySelector('.soirees'); if (!grille) return;
-    const auj = new Date(); auj.setHours(0, 0, 0, 0);
-    const datees = [];
-    grille.querySelectorAll('.soiree[data-date]').forEach((s) => {
-      const jour = new Date(s.dataset.date + 'T00:00:00'), badge = s.querySelector('.date-soiree');
-      if (jour < auj) {
-        badge.textContent = 'Date à venir'; badge.classList.add('a-venir');
-        if (s.dataset.texteApres) s.querySelector('p').textContent = s.dataset.texteApres;
-        s.querySelector('.quand').textContent = 'Le vendredi · sur réservation';
-        s.removeAttribute('data-date');
-      } else {
-        if (+jour === +auj) badge.textContent = 'Ce soir · ' + badge.textContent;
-        datees.push([jour, s]);
-      }
-    });
-    datees.sort((a, b) => b[0] - a[0]).forEach(([, s]) => grille.prepend(s));
+    const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+    const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    function dater(s, x) {
+      const j = new Date(x.date + 'T00:00:00'), p = s.querySelector('p'), badge = s.querySelector('.date-soiree');
+      if (!s.dataset.date && !s.dataset.texteApres) s.dataset.texteApres = p.textContent;
+      s.dataset.date = x.date;
+      badge.textContent = JOURS[j.getDay()] + ' ' + j.getDate() + (j.getDate() === 1 ? 'er' : '') + ' ' + MOIS[j.getMonth()];
+      badge.classList.remove('a-venir');
+      if (x.texte) p.textContent = x.texte;
+      s.querySelector('.quand').textContent = 'Sur réservation · 06 13 10 05 03';
+    }
+    function nouvelle(x) {
+      const s = document.createElement('article');
+      s.className = 'soiree autre revele';
+      s.innerHTML = '<span class="date-soiree"></span><h3></h3><p></p><span class="quand"></span>';
+      s.querySelector('h3').textContent = x.nom;
+      s.dataset.texteApres = 'Un vendredi, un thème, un menu imaginé pour l\'occasion. On vous dit bientôt quand.';
+      grille.prepend(s);
+      return s;
+    }
+    function ranger() {
+      const auj = new Date(); auj.setHours(0, 0, 0, 0);
+      const datees = [];
+      grille.querySelectorAll('.soiree[data-date]').forEach((s) => {
+        const jour = new Date(s.dataset.date + 'T00:00:00'), badge = s.querySelector('.date-soiree');
+        if (jour < auj) {
+          if (s.classList.contains('autre')) { s.remove(); return; }
+          badge.textContent = 'Date à venir'; badge.classList.add('a-venir');
+          if (s.dataset.texteApres) s.querySelector('p').textContent = s.dataset.texteApres;
+          s.querySelector('.quand').textContent = 'Le vendredi · sur réservation';
+          s.removeAttribute('data-date');
+        } else {
+          if (+jour === +auj) badge.textContent = 'Ce soir · ' + badge.textContent;
+          datees.push([jour, s]);
+        }
+      });
+      datees.sort((a, b) => b[0] - a[0]).forEach(([, s]) => grille.prepend(s));
+    }
+    fetch('https://raw.githubusercontent.com/julienbordin57500/site-double-b/main/soirees.json?v=' + Date.now(), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        ((d && d.soirees) || []).forEach((x) => {
+          if (!x || !/^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) return;
+          let s = /^[a-z-]+$/.test(x.theme || '') ? grille.querySelector('.soiree.' + x.theme + ':not(.privat)') : null;
+          if (!s && x.nom) s = nouvelle(x);
+          if (s) dater(s, x);
+        });
+      })
+      .catch(() => {})
+      .then(ranger);
   })();
   // Décompte : jours, heures, minutes, secondes jusqu'à la fermeture du dernier jour ; en rouge le dernier jour
   (function decompte() {
