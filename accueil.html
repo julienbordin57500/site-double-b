@@ -1806,16 +1806,17 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
         <p>Un vendredi, un thème, un menu imaginé pour l'occasion. Toujours sur réservation. Les dates sont annoncées ici et sur nos réseaux.</p>
       </div>
       <div class="soirees">
-        <article class="soiree grenouille revele">
-          <span class="date-soiree">Vendredi 13 novembre</span>
-          <h3>Soirée cuisses de grenouille</h3>
-          <p>Le grand classique, préparé par le chef. Places limitées, pensez à réserver.</p>
+        <!-- Soirée datée : data-date="AAAA-MM-JJ" ; le lendemain, la page remet seule « Date à venir » et le texte de data-texte-apres -->
+        <article class="soiree paella revele" data-date="2026-11-27" data-texte-apres="La grande poêle au milieu de la salle, le safran et les fruits de mer. On vous dit bientôt quand.">
+          <span class="date-soiree">Vendredi 27 novembre</span>
+          <h3>Soirée paella</h3>
+          <p>La grande poêle au milieu de la salle, puis une crème catalane pour finir en douceur. 23,50 €, réservation jusqu'au jeudi 26.</p>
           <span class="quand">Sur réservation · 06 13 10 05 03</span>
         </article>
-        <article class="soiree paella revele">
+        <article class="soiree grenouille revele">
           <span class="date-soiree a-venir">Date à venir</span>
-          <h3>Soirée paella</h3>
-          <p>La grande poêle au milieu de la salle, le safran et les fruits de mer. On vous dit bientôt quand.</p>
+          <h3>Soirée cuisses de grenouille</h3>
+          <p>Le grand classique, préparé par le chef. On vous dit bientôt quand.</p>
           <span class="quand">Le vendredi · sur réservation</span>
         </article>
         <article class="soiree moules revele">
@@ -2298,6 +2299,25 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     q('#decompte').dataset.jusqua = '2026-11-18T21:00:00';
   }
   if (bientot && new Date() > new Date(bientot.dataset.fin + 'T23:59:59')) bientot.hidden = true;
+  // Soirées datées (data-date) : retirées seules le lendemain (retour à « Date à venir »), « Ce soir » le jour même, placées en tête
+  (function soirees() {
+    const grille = document.querySelector('.soirees'); if (!grille) return;
+    const auj = new Date(); auj.setHours(0, 0, 0, 0);
+    const datees = [];
+    grille.querySelectorAll('.soiree[data-date]').forEach((s) => {
+      const jour = new Date(s.dataset.date + 'T00:00:00'), badge = s.querySelector('.date-soiree');
+      if (jour < auj) {
+        badge.textContent = 'Date à venir'; badge.classList.add('a-venir');
+        if (s.dataset.texteApres) s.querySelector('p').textContent = s.dataset.texteApres;
+        s.querySelector('.quand').textContent = 'Le vendredi · sur réservation';
+        s.removeAttribute('data-date');
+      } else {
+        if (+jour === +auj) badge.textContent = 'Ce soir · ' + badge.textContent;
+        datees.push([jour, s]);
+      }
+    });
+    datees.sort((a, b) => b[0] - a[0]).forEach(([, s]) => grille.prepend(s));
+  })();
   // Décompte : jours, heures, minutes, secondes jusqu'à la fermeture du dernier jour ; en rouge le dernier jour
   (function decompte() {
     const boite = document.getElementById('decompte'); if (!boite || (bientot && bientot.hidden)) return;
