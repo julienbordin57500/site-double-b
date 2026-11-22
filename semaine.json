@@ -1,10 +1,10 @@
 {
-  "semaine": "Du 16 au 20 novembre 2026",
+  "semaine": "Du 23 au 27 novembre 2026",
   "jours": [
-    { "jour": "Lundi",    "plat": "Poulet caramel, légumes thaï, nouilles de riz au bouillon", "prix": "11,50 €" },
-    { "jour": "Mardi",    "plat": "Jarreton de cochon et saucisse aux lentilles", "prix": "12,90 €" },
-    { "jour": "Mercredi", "plat": "Endives au jambon, pomme purée", "prix": "11,50 €" },
-    { "jour": "Jeudi",    "plat": "Tête de veau garnie, légumes du bouillon, pommes de terre vapeur, sauce tartare", "prix": "14,50 €" },
-    { "jour": "Vendredi", "plat": "Tourte au butternut, cheddar et champignons", "prix": "11,50 €" }
+    { "jour": "Lundi",    "plat": "Wrap chicken tenders, crudités", "prix": "11,50 €" },
+    { "jour": "Mardi",    "plat": "Rougail saucisse, riz parfumé", "prix": "11,50 €" },
+    { "jour": "Mercredi", "plat": "Lasagne piémontaise, salade de saison", "prix": "11,50 €" },
+    { "jour": "Jeudi",    "plat": "Pot-au-feu grand-mère, pommes de terre rôties", "prix": "14,50 €" },
+    { "jour": "Vendredi", "plat": "Paella", "prix": "15,90 €" }
   ]
 }
