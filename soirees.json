@@ -2,9 +2,9 @@
   "aide": "Soirées datées du site. theme = paella, grenouille ou moules (fenêtre existante) ; pour un nouveau thème, ajouter nom (ex. « Soirée raclette »). texte = phrase de la fenêtre. Une soirée passée se retire seule le lendemain : inutile de l'effacer, mais on peut faire le ménage.",
   "soirees": [
     {
-      "theme": "paella",
-      "date": "2026-11-27",
-      "texte": "La grande poêle au milieu de la salle, puis une crème catalane pour finir en douceur. 23,50 €, réservation jusqu'au jeudi 26."
+      "theme": "moules",
+      "date": "2026-12-11",
+      "texte": "Des moules à volonté et nos frites maison : 22,90 €. Sur réservation au 06 13 10 05 03."
     }
   ]
 }
