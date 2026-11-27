@@ -2,7 +2,7 @@
   "maj": "2026-11-28",
   "note": "Lu par la page d'accueil du site (sans WordPress). Tenu par l'agent « Site internet » du Passe.",
   "annonce": {
-    "texte": "★ Noël à emporter : menu, foie gras et bûches. Réservez dès maintenant, retrait le 23 décembre ★",
+    "texte": "Noël à emporter : menu, foie gras, bûches · retrait le 23 déc. →",
     "lien": "#noel",
     "du": "2026-11-28",
     "au": "2026-12-23"
@@ -12,11 +12,26 @@
     "nom_mois": "Décembre",
     "accroche": "Le homard façon street-food thaï : brioche toastée, mayo sriracha et salsa mangue, pour finir l'année en beauté.",
     "composition": [
-      { "gras": "Brioche", "suite": "beurrée et toastée à la plancha" },
-      { "gras": "Mayo sriracha", "suite": "au zeste de citron vert" },
-      { "gras": "Homard", "suite": "en morceaux, juste tiède, citron vert et ciboulette" },
-      { "gras": "Salsa", "suite": "de mangue, oignon rouge et coriandre" },
-      { "gras": "Pousses de pois", "suite": "posées sur le homard juste avant de fermer" }
+      {
+        "gras": "Brioche",
+        "suite": "beurrée et toastée à la plancha"
+      },
+      {
+        "gras": "Mayo sriracha",
+        "suite": "au zeste de citron vert"
+      },
+      {
+        "gras": "Homard",
+        "suite": "en morceaux, juste tiède, citron vert et ciboulette"
+      },
+      {
+        "gras": "Salsa",
+        "suite": "de mangue, oignon rouge et coriandre"
+      },
+      {
+        "gras": "Pousses de pois",
+        "suite": "posées sur le homard juste avant de fermer"
+      }
     ],
     "couleurs": {
       "neon_mois": "#FF5A4E",
