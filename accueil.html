@@ -1378,6 +1378,40 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   /* Les feuilles crème qui suivent débordent de 40 px + le biais : on garde toujours de la place sous le texte des sections sombres */
   .sombre:not(.ouverture) { padding-bottom: calc(var(--biais) + 150px); }
   @media (max-width: 700px) { .sombre:not(.ouverture) { padding-bottom: calc(var(--biais) + 110px); } }
+
+  /* Noël à emporter (28 nov. 2026) : se cache seul après le retrait du 23 déc. (data-fin) */
+  .noel { background: #1E3A2A; color: var(--creme); position: relative; overflow: hidden; padding-block: 140px 120px; }
+  .noel h2 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+  @media (max-width: 700px) { .noel { padding-block: 90px 80px; } .noel-carte { padding: 24px 20px 20px; } .noel-carte h3 { font-size: 25px; } }
+  .noel::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background-image: radial-gradient(circle, rgba(247,179,47,0.55) 1.2px, transparent 1.6px), radial-gradient(circle, rgba(244,238,227,0.35) 1px, transparent 1.4px);
+    background-size: 46px 46px, 31px 31px; background-position: 0 0, 17px 23px; }
+  .noel .cadre { position: relative; }
+  .noel .entete h2 { color: var(--creme); }
+  .noel .entete h2 span { color: var(--jaune); }
+  .noel .entete p { color: rgba(244,238,227,0.78); }
+  .noel .surtitre { color: var(--jaune); }
+  .noel-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+  .noel-carte { background: var(--creme); color: var(--encre); border-radius: 26px; padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 14px;
+    box-shadow: 0 18px 40px -22px rgba(0,0,0,0.6); border-top: 6px solid var(--jaune); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .noel-carte:hover { transform: translateY(-6px) rotate(-0.4deg); }
+  .noel-carte .noel-icone { width: 46px; height: 46px; border-radius: 50%; background: #1E3A2A; color: var(--jaune); display: grid; place-items: center; }
+  .noel-carte .noel-icone svg { width: 24px; height: 24px; }
+  .noel-carte h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .noel-carte > p { font-size: 15px; line-height: 1.5; color: #4A453E; }
+  .noel-liste { list-style: none; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; }
+  .noel-liste .rub { font: 700 11.5px var(--f-texte); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rouge); margin-top: 10px; }
+  .noel-liste .rub:first-child { margin-top: 0; }
+  .noel-liste li:not(.rub) { display: flex; align-items: baseline; gap: 8px; font-size: 15px; padding: 3px 0; }
+  .noel-liste li:not(.rub)::after { content: ""; order: 1; flex: 1; border-bottom: 1.5px dotted rgba(28,28,28,0.3); transform: translateY(-4px); }
+  .noel-liste li b { order: 2; white-space: nowrap; }
+  .noel-limite { margin-top: auto; font-size: 13.5px; font-weight: 700; background: #F6E3B8; color: #6B4A0C; border-radius: 12px; padding: 9px 12px; }
+  .noel-retrait { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    border: 1.5px solid rgba(247,179,47,0.55); border-radius: 22px; padding: 20px 24px; }
+  .noel-retrait p { font-size: 16px; line-height: 1.5; color: rgba(244,238,227,0.85); }
+  .noel-retrait p b { color: var(--creme); }
+  .noel-retrait .bouton { flex-shrink: 0; }
+  @media (max-width: 980px) { .noel-cartes { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <!-- Logo en symbole : couleurs pilotées par --logo-encre et --logo-jaune -->
@@ -1521,36 +1555,36 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 01</span><span>Midi</span></div>
           <h3>Lundi</h3>
-          <p>Wrap chicken tenders, crudités</p>
-          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
+          <p>Dodine de pintadeau sauce suprême, risotto à la crème de légumes</p>
+          <div class="ticket-bas"><span class="prix">12,90 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
         <div class="jour" data-jour="2" style="--c:#E5483B"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 02</span><span>Midi</span></div>
           <h3>Mardi</h3>
-          <p>Rougail saucisse, riz parfumé</p>
+          <p>Pomme de terre farcie façon raclette, salade frisée aux lardons</p>
           <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
-        <div class="jour" data-jour="3" style="--c:#4E9F3D"><div class="ticket">
+        <div class="jour ferie" data-jour="3" style="--c:#4E9F3D"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 03</span><span>Midi</span></div>
           <h3>Mercredi</h3>
-          <p>Lasagne piémontaise, salade de saison</p>
-          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
+          <p>Jour férié (11 novembre) : le restaurant est fermé</p>
+          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet">Férié</span></div>
         </div></div>
         <div class="jour" data-jour="4" style="--c:#1E9AA8"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 04</span><span>Midi</span></div>
           <h3>Jeudi</h3>
-          <p>Pot-au-feu grand-mère, pommes de terre rôties</p>
+          <p>Choucroute garnie, pommes de terre château</p>
           <div class="ticket-bas"><span class="prix">14,50 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
         <div class="jour" data-jour="5" style="--c:#D9418C"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 05</span><span>Midi</span></div>
           <h3>Vendredi</h3>
-          <p>Paella</p>
-          <div class="ticket-bas"><span class="prix">15,90 €</span><span class="cachet">Fait maison</span></div>
+          <p>Phô aux légumes et œufs mollets</p>
+          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
         </div></div>
         </div>
       </div>
@@ -1631,6 +1665,64 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
             <div><b data-u="s">–</b><small>sec</small></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="noel" id="noel" data-fin="2026-12-23">
+    <div class="cadre">
+      <div class="entete revele">
+        <div class="gauche">
+          <span class="surtitre">À emporter · Noël 2026</span>
+          <h2>Noël se prépare <span>au Double B</span></h2>
+        </div>
+        <p>Le menu de Noël, le foie gras et les bûches : réservez, puis passez tout récupérer le mercredi 23 décembre.</p>
+      </div>
+      <div class="noel-cartes">
+        <article class="noel-carte revele">
+          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M12 4V2M4 15h16l-1.5 5h-13z"/></svg></span>
+          <h3>Le menu de Noël</h3>
+          <p>Cette année, vous composez votre menu : tout est à la carte, prenez ce qui vous fait envie.</p>
+          <ul class="noel-liste">
+            <li class="rub">Entrées froides</li>
+            <li>Tatin de foie gras<b>16 €</b></li>
+            <li>Truite façon gravlax<b>14 €</b></li>
+            <li class="rub">Entrées chaudes</li>
+            <li>Coquille Saint-Jacques gratinée<b>16,90 €</b></li>
+            <li>Cassolette feuilletée de homard<b>22,90 €</b></li>
+            <li class="rub">Viandes &amp; garnitures</li>
+            <li>Grenadin de veau façon Orloff<b>26,90 €</b></li>
+            <li>Cuisse de pintade au vin chaud<b>23 €</b></li>
+          </ul>
+          <p class="noel-limite">Commandes jusqu'au vendredi 18 décembre</p>
+        </article>
+        <article class="noel-carte revele">
+          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
+          <h3>Le foie gras mi-cuit</h3>
+          <p>Foie gras français, mi-cuit, en ballotin. Chaque ballotin est emballé sous vide pour garder toute sa qualité.</p>
+          <ul class="noel-liste">
+            <li class="rub">Trois formats</li>
+            <li>Ballotin de 250 g<b>25 €</b></li>
+            <li>Ballotin de 500 g<b>45 €</b></li>
+            <li>Ballotin de 1 kg<b>90 €</b></li>
+          </ul>
+          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre</p>
+        </article>
+        <article class="noel-carte revele">
+          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c0-3 2-5 5-5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 9V6M12 9V5M16 9V6"/></svg></span>
+          <h3>Les bûches de Noël</h3>
+          <p>Deux parfums, vendues entières. Quantités limitées : pensez à réserver tôt.</p>
+          <ul class="noel-liste">
+            <li class="rub">Deux parfums</li>
+            <li>Chocolat-mandarine, 8 parts<b>25,50 €</b></li>
+            <li>Framboise-pistache, 10 parts<b>22 €</b></li>
+          </ul>
+          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre, midi</p>
+        </article>
+      </div>
+      <div class="noel-retrait revele">
+        <p><b>Retrait le mercredi 23 décembre, de 14 h à 19 h</b>, au restaurant.<br>Uniquement sur réservation, par téléphone ou directement au restaurant. Le restaurant est fermé les 24 et 25 décembre.</p>
+        <a class="bouton plein" href="tel:+33613100503">Réserver : 06 13 10 05 03</a>
       </div>
     </div>
   </section>
@@ -2302,6 +2394,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     q('#decompte').dataset.jusqua = '2026-11-18T21:00:00';
   }
   if (bientot && new Date() > new Date(bientot.dataset.fin + 'T23:59:59')) bientot.hidden = true;
+  { const noel = document.getElementById('noel'); if (noel && new Date() > new Date(noel.dataset.fin + 'T23:59:59')) noel.hidden = true; }
   // Soirées : dates lues dans soirees.json sur GitHub (julienbordin57500/site-double-b, tenu par l'agent du dimanche),
   // sinon celles écrites dans la page (data-date). Une soirée datée se retire seule le lendemain (retour à « Date à venir »),
   // affiche « Ce soir » le jour même et passe en tête. Un thème sans fenêtre (ex. raclette) en reçoit une, avec son « nom ».
