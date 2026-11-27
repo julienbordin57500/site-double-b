@@ -1,0 +1,35 @@
+{
+  "maj": "2026-11-28",
+  "note": "Lu par la page d'accueil du site (sans WordPress). Tenu par l'agent « Site internet » du Passe.",
+  "annonce": {
+    "texte": "★ Noël à emporter : menu, foie gras et bûches. Réservez dès maintenant, retrait le 23 décembre ★",
+    "lien": "#noel",
+    "du": "2026-11-28",
+    "au": "2026-12-23"
+  },
+  "burger": {
+    "depuis": "2026-12-01",
+    "nom_mois": "Décembre",
+    "accroche": "Le homard façon street-food thaï : brioche toastée, mayo sriracha et salsa mangue, pour finir l'année en beauté.",
+    "composition": [
+      { "gras": "Brioche", "suite": "beurrée et toastée à la plancha" },
+      { "gras": "Mayo sriracha", "suite": "au zeste de citron vert" },
+      { "gras": "Homard", "suite": "en morceaux, juste tiède, citron vert et ciboulette" },
+      { "gras": "Salsa", "suite": "de mangue, oignon rouge et coriandre" },
+      { "gras": "Pousses de pois", "suite": "posées sur le homard juste avant de fermer" }
+    ],
+    "couleurs": {
+      "neon_mois": "#FF5A4E",
+      "neon_mois_clair": "#FFE3E0",
+      "brun_mois": "#C4572F",
+      "fond_flottant": "linear-gradient(135deg, #8A2E1E, #FF5A4E)",
+      "ombre_flottant": "rgba(255, 90, 78, 0.7)",
+      "bord_flottant": "rgba(255, 227, 224, 0.7)"
+    },
+    "photo": null,
+    "alt": "Le burger du mois de décembre : un burger au homard dans une brioche toastée, avec de la salsa de mangue, de la mayo sriracha et des pousses de pois."
+  },
+  "fermetures": [],
+  "conges": [],
+  "avis_connus": 199
+}

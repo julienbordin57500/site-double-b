@@ -587,6 +587,10 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 
 
   /* ——— Barre du haut ——— */
+  .barre .lien-noel { color: #1E6B45; font-weight: 800; }
+  .annonce-site { background: #1C1C1C; color: #F7B32F; text-align: center; font: 700 14px/1.35 var(--f-texte); padding: 9px 16px; letter-spacing: .01em; }
+  .annonce-site a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .annonce-site[hidden] { display: none; }
   .barre { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(246, 241, 232, 0.9); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid rgba(28, 28, 28, 0.08); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6); }
   .barre .cadre { display: flex; align-items: center; gap: 28px; min-height: 68px; }
   .barre .marque { width: 118px; flex: none; }
@@ -1418,10 +1422,12 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs-logo"></defs></svg>
 
 
+<div class="annonce-site" id="annonce-site" hidden></div>
 <header class="barre">
   <div class="cadre">
     <a href="#haut" class="marque" aria-label="Double B, retour en haut"><svg class="logo" viewBox="205 578 1660 682"><use href="#logo-sym" x="205" y="578" width="1660" height="682"/></svg></a>
     <nav aria-label="Menu principal">
+      <a href="#noel" class="lien-noel">Noël</a>
       <a href="#mois">Burger du mois</a>
       <a href="#semaine">La semaine</a>
       <a href="#carte">La carte</a>
@@ -1438,6 +1444,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   <div class="mt-in">
     <div class="mt-haut"><svg class="macaron m-menu" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#F7B32F"/><circle cx="100" cy="100" r="88" fill="none" stroke="#1C1C1C" stroke-width="2.4" stroke-dasharray="0.1 7.2" stroke-linecap="round"/><path id="mh3" d="M 34 104 A 66 66 0 0 1 166 104" fill="none"/><text font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="23" fill="#1C1C1C"><textPath xlink:href="#mh3" href="#mh3" startOffset="50%" text-anchor="middle">Fait avec amour ♥</textPath></text><text x="100" y="160" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" fill="#1C1C1C">★ ★ ★</text><svg x="48" y="84" width="104" height="43" viewBox="205 578 1660 682"><use href="#logo-sym" x="205" y="578" width="1660" height="682"/></svg></svg><button type="button" class="mt-fermer" aria-label="Fermer le menu">×</button></div>
     <nav class="mt-liens" aria-label="Menu principal">
+      <a href="#noel" class="lien-noel" style="--i:0"><small>★</small>Noël à emporter</a>
       <a href="#mois" style="--i:0"><small>01</small>Burger du mois</a>
       <a href="#semaine" style="--i:1"><small>02</small>La semaine</a>
       <a href="#carte" style="--i:2"><small>03</small>La carte</a>
@@ -1513,6 +1520,64 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     <div class="tube" id="tube" data-mots="Fait maison|Bons cadeaux|Frites maison|Plat du jour|Sur place|À emporter">Fait maison</div>
     <small>Le Double B · Folschviller</small>
   </div>
+
+  <section class="noel" id="noel" data-fin="2026-12-23">
+    <div class="cadre">
+      <div class="entete revele">
+        <div class="gauche">
+          <span class="surtitre">À emporter · Noël 2026</span>
+          <h2>Noël se prépare <span>au Double B</span></h2>
+        </div>
+        <p>Le menu de Noël, le foie gras et les bûches : réservez, puis passez tout récupérer le mercredi 23 décembre.</p>
+      </div>
+      <div class="noel-cartes">
+        <article class="noel-carte revele">
+          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M12 4V2M4 15h16l-1.5 5h-13z"/></svg></span>
+          <h3>Le menu de Noël</h3>
+          <p>Cette année, vous composez votre menu : tout est à la carte, prenez ce qui vous fait envie.</p>
+          <ul class="noel-liste">
+            <li class="rub">Entrées froides</li>
+            <li>Tatin de foie gras<b>16 €</b></li>
+            <li>Truite façon gravlax<b>14 €</b></li>
+            <li class="rub">Entrées chaudes</li>
+            <li>Coquille Saint-Jacques gratinée<b>16,90 €</b></li>
+            <li>Cassolette feuilletée de homard<b>22,90 €</b></li>
+            <li class="rub">Viandes &amp; garnitures</li>
+            <li>Grenadin de veau façon Orloff<b>26,90 €</b></li>
+            <li>Cuisse de pintade au vin chaud<b>23 €</b></li>
+          </ul>
+          <p class="noel-limite">Commandes jusqu'au vendredi 18 décembre</p>
+        </article>
+        <article class="noel-carte revele">
+          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
+          <h3>Le foie gras mi-cuit</h3>
+          <p>Foie gras français, mi-cuit, en ballotin. Chaque ballotin est emballé sous vide pour garder toute sa qualité.</p>
+          <ul class="noel-liste">
+            <li class="rub">Trois formats</li>
+            <li>Ballotin de 250 g<b>25 €</b></li>
+            <li>Ballotin de 500 g<b>45 €</b></li>
+            <li>Ballotin de 1 kg<b>90 €</b></li>
+          </ul>
+          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre</p>
+        </article>
+        <article class="noel-carte revele">
+          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c0-3 2-5 5-5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 9V6M12 9V5M16 9V6"/></svg></span>
+          <h3>Les bûches de Noël</h3>
+          <p>Deux parfums, vendues entières. Quantités limitées : pensez à réserver tôt.</p>
+          <ul class="noel-liste">
+            <li class="rub">Deux parfums</li>
+            <li>Chocolat-mandarine, 8 parts<b>25,50 €</b></li>
+            <li>Framboise-pistache, 10 parts<b>22 €</b></li>
+          </ul>
+          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre, midi</p>
+        </article>
+      </div>
+      <div class="noel-retrait revele">
+        <p><b>Retrait le mercredi 23 décembre, de 14 h à 19 h</b>, au restaurant.<br>Uniquement sur réservation, par téléphone ou directement au restaurant. Le restaurant est fermé les 24 et 25 décembre.</p>
+        <a class="bouton plein" href="tel:+33613100503">Réserver : 06 13 10 05 03</a>
+      </div>
+    </div>
+  </section>
 
   <section class="sombre mois grain" id="mois" style="--neon-mois: #FF6FA8; --neon-mois-clair: #FFE6EF; --brun-mois: #B8662E">
     <div class="cadre">
@@ -1669,63 +1734,6 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     </div>
   </section>
 
-  <section class="noel" id="noel" data-fin="2026-12-23">
-    <div class="cadre">
-      <div class="entete revele">
-        <div class="gauche">
-          <span class="surtitre">À emporter · Noël 2026</span>
-          <h2>Noël se prépare <span>au Double B</span></h2>
-        </div>
-        <p>Le menu de Noël, le foie gras et les bûches : réservez, puis passez tout récupérer le mercredi 23 décembre.</p>
-      </div>
-      <div class="noel-cartes">
-        <article class="noel-carte revele">
-          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M12 4V2M4 15h16l-1.5 5h-13z"/></svg></span>
-          <h3>Le menu de Noël</h3>
-          <p>Cette année, vous composez votre menu : tout est à la carte, prenez ce qui vous fait envie.</p>
-          <ul class="noel-liste">
-            <li class="rub">Entrées froides</li>
-            <li>Tatin de foie gras<b>16 €</b></li>
-            <li>Truite façon gravlax<b>14 €</b></li>
-            <li class="rub">Entrées chaudes</li>
-            <li>Coquille Saint-Jacques gratinée<b>16,90 €</b></li>
-            <li>Cassolette feuilletée de homard<b>22,90 €</b></li>
-            <li class="rub">Viandes &amp; garnitures</li>
-            <li>Grenadin de veau façon Orloff<b>26,90 €</b></li>
-            <li>Cuisse de pintade au vin chaud<b>23 €</b></li>
-          </ul>
-          <p class="noel-limite">Commandes jusqu'au vendredi 18 décembre</p>
-        </article>
-        <article class="noel-carte revele">
-          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
-          <h3>Le foie gras mi-cuit</h3>
-          <p>Foie gras français, mi-cuit, en ballotin. Chaque ballotin est emballé sous vide pour garder toute sa qualité.</p>
-          <ul class="noel-liste">
-            <li class="rub">Trois formats</li>
-            <li>Ballotin de 250 g<b>25 €</b></li>
-            <li>Ballotin de 500 g<b>45 €</b></li>
-            <li>Ballotin de 1 kg<b>90 €</b></li>
-          </ul>
-          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre</p>
-        </article>
-        <article class="noel-carte revele">
-          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c0-3 2-5 5-5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 9V6M12 9V5M16 9V6"/></svg></span>
-          <h3>Les bûches de Noël</h3>
-          <p>Deux parfums, vendues entières. Quantités limitées : pensez à réserver tôt.</p>
-          <ul class="noel-liste">
-            <li class="rub">Deux parfums</li>
-            <li>Chocolat-mandarine, 8 parts<b>25,50 €</b></li>
-            <li>Framboise-pistache, 10 parts<b>22 €</b></li>
-          </ul>
-          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre, midi</p>
-        </article>
-      </div>
-      <div class="noel-retrait revele">
-        <p><b>Retrait le mercredi 23 décembre, de 14 h à 19 h</b>, au restaurant.<br>Uniquement sur réservation, par téléphone ou directement au restaurant. Le restaurant est fermé les 24 et 25 décembre.</p>
-        <a class="bouton plein" href="tel:+33613100503">Réserver : 06 13 10 05 03</a>
-      </div>
-    </div>
-  </section>
 
   <section class="papier" id="carte">
     <div class="cadre">
@@ -2287,11 +2295,19 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     }
     return { ouvert: false, texte: 'Fermé' };
   }
-  const e = etatDuMoment();
-  ['#etat', '#etat-2'].forEach((s) => { const el = $(s); el.classList.toggle('ferme', !e.ouvert); $('span', el).textContent = e.texte; });
-  const jourAuj = new Date().getDay(), plages = plagesDu(new Date()).length ? plagesDu(new Date()) : null;
-  $('#auj-jour').textContent = `Aujourd'hui, ${NOMS[jourAuj]}`;
-  $('#auj-heures').textContent = plages ? plages.map(([a, b]) => `${hm(a)} – ${hm(b)}`).join(' · ') : 'Fermé aujourd\'hui';
+  function majEtat() {
+    const e = etatDuMoment();
+    ['#etat', '#etat-2'].forEach((s) => { const el = $(s); el.classList.toggle('ferme', !e.ouvert); $('span', el).textContent = e.texte; });
+    const jourAuj = new Date().getDay(), plages = plagesDu(new Date()).length ? plagesDu(new Date()) : null;
+    $('#auj-jour').textContent = `Aujourd'hui, ${NOMS[jourAuj]}`;
+    $('#auj-heures').textContent = plages ? plages.map(([a, b]) => `${hm(a)} – ${hm(b)}`).join(' · ') : 'Fermé aujourd\'hui';
+  }
+  majEtat();
+  // site.json (géré par l'agent « Site internet ») : fermetures exceptionnelles et congés en plus
+  document.addEventListener('site-json', (ev) => { const d = ev.detail || {};
+    (d.fermetures || []).forEach((j) => { if (!FERMETURES.includes(j)) FERMETURES.push(j); });
+    (d.conges || []).forEach((c) => { if (!c.du || !c.au) return; for (let x = new Date(c.du + 'T12:00'); iso(x) <= c.au; x.setDate(x.getDate() + 1)) if (!FERMETURES.includes(iso(x))) FERMETURES.push(iso(x)); });
+    majEtat(); });
   const aujourdhui = new Date().getDay();
   document.querySelectorAll(`.jour[data-jour="${aujourdhui}"], #horaires tr[data-jour="${aujourdhui}"]`).forEach((el) => el.classList.add('aujourdhui'));
 
@@ -2394,7 +2410,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     q('#decompte').dataset.jusqua = '2026-11-18T21:00:00';
   }
   if (bientot && new Date() > new Date(bientot.dataset.fin + 'T23:59:59')) bientot.hidden = true;
-  { const noel = document.getElementById('noel'); if (noel && new Date() > new Date(noel.dataset.fin + 'T23:59:59')) noel.hidden = true; }
+  { const noel = document.getElementById('noel'); if (noel && new Date() > new Date(noel.dataset.fin + 'T23:59:59')) { noel.hidden = true; document.querySelectorAll('.lien-noel').forEach((a) => a.remove()); } }
   // Soirées : dates lues dans soirees.json sur GitHub (julienbordin57500/site-double-b, tenu par l'agent du dimanche),
   // sinon celles écrites dans la page (data-date). Une soirée datée se retire seule le lendemain (retour à « Date à venir »),
   // affiche « Ce soir » le jour même et passe en tête. Un thème sans fenêtre (ex. raclette) en reçoit une, avec son « nom ».
@@ -2576,7 +2592,8 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 
   // ——— Avis Google en direct : lus dans l'extension Trustindex du site (widget caché), sinon on garde ceux écrits dans la page ———
   // Nombre d'avis : arrondi pour rester juste quand il bouge (« Près de 200 », puis « Plus de 200 »…)
-  const AVIS_CONNUS = 199; // relevé sur Google le 1er novembre 2026
+  let AVIS_CONNUS = 199; // relevé sur Google le 1er novembre 2026 ; site.json (avis_connus) peut le monter
+  document.addEventListener('site-json', (ev) => { const n = +(ev.detail || {}).avis_connus || 0; if (n > AVIS_CONNUS) { AVIS_CONNUS = n; afficherNombre(n); } });
   function afficherNombre(n) {
     const palier = Math.ceil(n / 50) * 50, bas = Math.floor(n / 50) * 50;
     const [prefixe, cible] = palier > n && palier - n <= 5 ? ['Près de', palier] : n === bas ? ['', n] : ['Plus de', bas];
@@ -2728,3 +2745,45 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     }, true);
   })();
 </script>
+<script>
+/* site.json (dépôt julienbordin57500/site-double-b), tenu par l'agent « Site internet » du Passe :
+   burger du mois, fermetures, congés, nombre d'avis, bandeau d'annonce. Sans réponse, la page garde ce qui est écrit dedans. */
+(function () {
+  var BASE = 'https://raw.githubusercontent.com/julienbordin57500/site-double-b/main/';
+  var auj = (function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(new Date());
+  function txt(el, v) { if (el && v) el.textContent = v; }
+  function burger(b) {
+    if (!b || !b.depuis || b.depuis > auj || !b.photo) return; // jamais de textes du nouveau burger avec l'ancienne photo
+    var m = document.getElementById('mois'); if (!m) return;
+    var c = b.couleurs || {};
+    if (c.neon_mois) m.style.setProperty('--neon-mois', c.neon_mois);
+    if (c.neon_mois_clair) m.style.setProperty('--neon-mois-clair', c.neon_mois_clair);
+    if (c.brun_mois) m.style.setProperty('--brun-mois', c.brun_mois);
+    txt(m.querySelector('.surtitre-mois'), b.nom_mois ? 'Le burger du mois · ' + b.nom_mois : '');
+    txt(m.querySelector('.accroche-mois'), b.accroche);
+    var ul = m.querySelector('.composition');
+    if (ul && b.composition && b.composition.length) {
+      ul.innerHTML = '';
+      b.composition.forEach(function (l) { var li = document.createElement('li'), g = document.createElement('b'); g.textContent = l.gras || ''; li.appendChild(g); if (l.suite) li.appendChild(document.createTextNode(' ' + l.suite)); ul.appendChild(li); });
+    }
+    var pr = m.querySelector('.pratique-mois span'); if (pr && b.nom_mois) pr.textContent = 'Tout le mois de ' + b.nom_mois.toLowerCase();
+    var img = m.querySelector('.visuel img');
+    if (img && b.photo) { img.src = /^https?:/.test(b.photo) ? b.photo : BASE + b.photo; if (b.alt) img.alt = b.alt; }
+    var f = document.getElementById('flottant-mois');
+    if (f) { if (c.fond_flottant) f.style.setProperty('--fond-flottant', c.fond_flottant); if (c.ombre_flottant) f.style.setProperty('--ombre-flottant', c.ombre_flottant); if (c.bord_flottant) f.style.setProperty('--bord-flottant', c.bord_flottant); }
+  }
+  function annonce(a) {
+    var z = document.getElementById('annonce-site'); if (!z || !a || !a.texte) return;
+    if ((a.du && a.du > auj) || (a.au && a.au < auj)) return;
+    z.textContent = '';
+    var t = document.createElement(a.lien ? 'a' : 'span'); t.textContent = a.texte; if (a.lien) t.href = a.lien; z.appendChild(t); z.hidden = false;
+  }
+  fetch(BASE + 'site.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    try { burger(d.burger); } catch (e) {}
+    try { annonce(d.annonce); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('site-json', { detail: d }));
+  }).catch(function () {});
+})();
+</script>
+
