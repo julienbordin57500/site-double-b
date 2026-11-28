@@ -528,7 +528,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@500..700&display=swap">
 <style>
   /* Mise en page : un mur sombre éclairé par une lampe (soirée, néon) qui alterne avec des feuilles crème coupées en biais (bistrot, fait maison).
      Couleurs du logo : encre #1C1C1C et jaune #F7B32F. */
@@ -588,6 +588,13 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 
   /* ——— Barre du haut ——— */
   .barre .lien-noel { color: #1E6B45; font-weight: 800; }
+  /* Touche de Noël sur tout le site (28 nov. 2026) : seulement avec html.noel-actif, retiré tout seul le 1er janvier 2027 */
+  html.noel-actif .barre { position: sticky; }
+  html.noel-actif .barre::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 16px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22140%22%20height%3D%2216%22%20viewBox%3D%220%200%20140%2016%22%3E%3Cpath%20d%3D%22M0%203%20Q35%2012%2070%203%20T140%203%22%20fill%3D%22none%22%20stroke%3D%22%232A1D14%22%20stroke-width%3D%221.4%22/%3E%3Cg%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%23FFD36E%22/%3E%3Cellipse%20cx%3D%2252%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%23FF6B5A%22/%3E%3Cellipse%20cx%3D%2288%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%237FD48A%22/%3E%3Cellipse%20cx%3D%22122%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%236FB7FF%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / 140px 16px; animation: guirlande-scintille 2.8s ease-in-out infinite alternate; }
+  @keyframes guirlande-scintille { from { filter: brightness(0.9) drop-shadow(0 0 2px rgba(255,211,110,0.4)); } to { filter: brightness(1.25) drop-shadow(0 0 5px rgba(255,211,110,0.8)); } }
+  html.noel-actif .entete .surtitre::before, html.noel-actif .surtitre-mois::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 7px; vertical-align: -4px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2013c-2-4-6-5-9-4%201%201%201%202%200%203%201%200%202%201%202%202-1%200-2%201-2%202%203%201%207-1%209-3z%22%20fill%3D%22%232E7D4F%22/%3E%3Cpath%20d%3D%22M12%2013c2-4%206-5%209-4-1%201-1%202%200%203-1%200-2%201-2%202%201%200%202%201%202%202-3%201-7-1-9-3z%22%20fill%3D%22%2324683F%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.3%22%20fill%3D%22%23D8352A%22/%3E%3Ccircle%20cx%3D%229.6%22%20cy%3D%2210.4%22%20r%3D%222%22%20fill%3D%22%23E54B3C%22/%3E%3Ccircle%20cx%3D%2214.3%22%20cy%3D%2210.3%22%20r%3D%222%22%20fill%3D%22%23C92E24%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  .neige-site { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; opacity: 0.55; }
+  @media (prefers-reduced-motion: reduce) { html.noel-actif .barre::after { animation: none; } .neige-site { display: none; } }
   .annonce-site { background: #1C1C1C; color: #F7B32F; text-align: center; font: 700 14px/1.35 var(--f-texte); padding: 9px 16px; letter-spacing: .01em; }
   .annonce-site a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .annonce-site[hidden] { display: none; }
@@ -1395,21 +1402,53 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .noel .entete h2 span { color: var(--jaune); }
   .noel .entete p { color: rgba(244,238,227,0.78); }
   .noel .surtitre { color: var(--jaune); }
-  .noel-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
-  .noel-carte { background: var(--creme); color: var(--encre); border-radius: 26px; padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 14px;
-    box-shadow: 0 18px 40px -22px rgba(0,0,0,0.6); border-top: 6px solid var(--jaune); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .noel-carte:hover { transform: translateY(-6px) rotate(-0.4deg); }
-  .noel-carte .noel-icone { width: 46px; height: 46px; border-radius: 50%; background: #1E3A2A; color: var(--jaune); display: grid; place-items: center; }
-  .noel-carte .noel-icone svg { width: 24px; height: 24px; }
-  .noel-carte h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-  .noel-carte > p { font-size: 15px; line-height: 1.5; color: #4A453E; }
-  .noel-liste { list-style: none; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; }
-  .noel-liste .rub { font: 700 11.5px var(--f-texte); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rouge); margin-top: 10px; }
-  .noel-liste .rub:first-child { margin-top: 0; }
-  .noel-liste li:not(.rub) { display: flex; align-items: baseline; gap: 8px; font-size: 15px; padding: 3px 0; }
-  .noel-liste li:not(.rub)::after { content: ""; order: 1; flex: 1; border-bottom: 1.5px dotted rgba(28,28,28,0.3); transform: translateY(-4px); }
-  .noel-liste li b { order: 2; white-space: nowrap; }
-  .noel-limite { margin-top: auto; font-size: 13.5px; font-weight: 700; background: #F6E3B8; color: #6B4A0C; border-radius: 12px; padding: 9px 12px; }
+  /* La vitrine du Double B un soir de Noël (28 nov. 2026, demandée par Julien à la place des 3 cartes) */
+  .noel { background: radial-gradient(ellipse 80% 60% at 50% 30%, #1B2A44 0%, #0E1626 70%); }
+  .noel::before { opacity: 0.35; }
+  .vitrine { position: relative; margin-top: 10px; border-radius: 22px; border: 16px solid #2A1C12; box-shadow: inset 0 0 0 2px #4A3222, 0 30px 80px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.04);
+    background: radial-gradient(ellipse 70% 60% at 30% 40%, #B8661F 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, #A4521A 0%, transparent 70%), linear-gradient(180deg, #4A230D 0%, #6E3A14 60%, #8A4A18 100%); overflow: hidden; padding: 150px 34px 120px; isolation: isolate; }
+  .vt-salle { position: absolute; inset: 0; z-index: -2; filter: blur(9px) saturate(1.2); }
+  .vt-salle .bk { position: absolute; left: var(--x); top: var(--y); width: var(--t); height: var(--t); margin: calc(var(--t) / -2); border-radius: 50%; background: radial-gradient(circle, var(--c) 0%, color-mix(in srgb, var(--c) 40%, transparent) 45%, transparent 72%); opacity: 0.95; }
+  .vt-sapin { position: absolute; right: 5%; bottom: 50px; width: 200px; height: auto; }
+  .vitrine::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, transparent calc(50% - 5px), #2A1C12 calc(50% - 5px), #2A1C12 calc(50% + 5px), transparent calc(50% + 5px)); opacity: 0.9; }
+  .vt-lampe { position: absolute; left: 30%; top: 12%; width: 110px; opacity: 0.8; }
+  .vitrine::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 28%), linear-gradient(0deg, rgba(14,22,38,0.25), rgba(14,22,38,0)); }
+  .vt-guirlande { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 120px; z-index: 2; overflow: visible; }
+  .vt-guirlande .cable { fill: none; stroke: #1A120B; stroke-width: 3; }
+  .vt-guirlande .ampoule { transition: fill 0.35s ease, filter 0.35s ease; fill: #4A4038; }
+  .vt-guirlande .halo { opacity: 0; transition: opacity 0.5s ease; }
+  .vt-guirlande .on .ampoule { fill: var(--c); }
+  .vt-guirlande .on .halo { opacity: 0.55; }
+  .vt-etiquettes { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: start; }
+  .vt-tag { position: relative; transform-origin: 50% calc(-1 * var(--fil) - 150px); animation: balance-vt-tag var(--duree) ease-in-out var(--retard) infinite alternate; margin-top: var(--fil); }
+  @keyframes balance-vt-tag { from { transform: rotate(calc(-1 * var(--angle))); } to { transform: rotate(var(--angle)); } }
+  .vt-tag .fil { position: absolute; left: 50%; bottom: calc(100% - 22px); width: 2px; height: calc(var(--fil) + 172px); margin-left: -1px; background: linear-gradient(#D9C29A, #B99A68); z-index: -1; }
+  .kraft { position: relative; color: #3B2A16; padding: 44px 24px 22px; border-radius: 10px;
+    clip-path: polygon(16% 0, 84% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
+    background: radial-gradient(circle at 20% 15%, rgba(255,255,255,0.18), transparent 40%), repeating-linear-gradient(7deg, rgba(90,60,25,0.06) 0 2px, transparent 2px 5px), #C9A36A;
+    box-shadow: 0 22px 30px -18px rgba(0,0,0,0.7); }
+  .kraft .oeillet { position: absolute; left: 50%; top: 12px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #2B160A; box-shadow: 0 0 0 4px #E6D3AE, 0 0 0 5px rgba(0,0,0,0.25); }
+  .kraft h3 { font: 800 26px/1 var(--f-titre); letter-spacing: -0.03em; margin: 6px 0 6px; color: #2A1A0C; text-align: center; }
+  .kraft .sous { font-size: 14px; line-height: 1.45; margin: 0 0 12px; text-align: center; color: #4F3A20; }
+  .ecrit { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+  .ecrit li { display: flex; align-items: baseline; gap: 8px; font-size: 15px; padding: 3px 0; }
+  .ecrit li:not(.rub)::after { content: ""; order: 1; flex: 1; border-bottom: 1.5px dashed rgba(59,42,22,0.35); transform: translateY(-4px); }
+  .ecrit li b { order: 2; font: 700 25px/1 "Caveat", cursive; color: #8A1E14; white-space: nowrap; transform: rotate(-3deg); }
+  .ecrit .rub { font: 700 11.5px var(--f-texte); letter-spacing: 0.1em; text-transform: uppercase; color: #7A4A12; margin-top: 8px; }
+  .ecrit .rub:first-child { margin-top: 0; }
+  .kraft .avant { margin: 14px 0 0; font: 700 22px/1.1 "Caveat", cursive; color: #1F4A2C; text-align: center; transform: rotate(-1.5deg); }
+  .vt-rebord { position: absolute; left: -2%; right: -2%; bottom: -2px; height: 70px; z-index: 4; }
+  .vt-rebord svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 -4px 8px rgba(0,0,0,0.25)); }
+  .vt-neige { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+  @media (max-width: 900px) {
+    .vitrine { padding: 120px 18px 100px; border-width: 12px; }
+    .vt-etiquettes { grid-template-columns: 1fr; gap: 18px; max-width: 420px; margin: 0 auto; }
+    .vt-tag { --fil: 24px !important; transform-origin: 50% -60px; }
+    .vt-tag .fil { height: calc(var(--fil) + 60px); }
+    .vt-tag:first-child .fil { height: calc(var(--fil) + 130px); }
+    .vt-sapin { width: 110px; opacity: 0.6; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vt-tag { animation: none; } }
   .noel-retrait { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
     border: 1.5px solid rgba(247,179,47,0.55); border-radius: 22px; padding: 20px 24px; }
   .noel-retrait p { font-size: 16px; line-height: 1.5; color: rgba(244,238,227,0.85); }
@@ -1530,47 +1569,67 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
         </div>
         <p>Le menu de Noël, le foie gras et les bûches : réservez, puis passez tout récupérer le mercredi 23 décembre.</p>
       </div>
-      <div class="noel-cartes">
-        <article class="noel-carte revele">
-          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M12 4V2M4 15h16l-1.5 5h-13z"/></svg></span>
-          <h3>Le menu de Noël</h3>
-          <p>Cette année, vous composez votre menu : tout est à la carte, prenez ce qui vous fait envie.</p>
-          <ul class="noel-liste">
-            <li class="rub">Entrées froides</li>
-            <li>Tatin de foie gras<b>16 €</b></li>
-            <li>Truite façon gravlax<b>14 €</b></li>
-            <li class="rub">Entrées chaudes</li>
-            <li>Coquille Saint-Jacques gratinée<b>16,90 €</b></li>
-            <li>Cassolette feuilletée de homard<b>22,90 €</b></li>
-            <li class="rub">Viandes &amp; garnitures</li>
-            <li>Grenadin de veau façon Orloff<b>26,90 €</b></li>
-            <li>Cuisse de pintade au vin chaud<b>23 €</b></li>
-          </ul>
-          <p class="noel-limite">Commandes jusqu'au vendredi 18 décembre</p>
-        </article>
-        <article class="noel-carte revele">
-          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
-          <h3>Le foie gras mi-cuit</h3>
-          <p>Foie gras français, mi-cuit, en ballotin. Chaque ballotin est emballé sous vide pour garder toute sa qualité.</p>
-          <ul class="noel-liste">
-            <li class="rub">Trois formats</li>
-            <li>Ballotin de 250 g<b>25 €</b></li>
-            <li>Ballotin de 500 g<b>45 €</b></li>
-            <li>Ballotin de 1 kg<b>90 €</b></li>
-          </ul>
-          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre</p>
-        </article>
-        <article class="noel-carte revele">
-          <span class="noel-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c0-3 2-5 5-5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 9V6M12 9V5M16 9V6"/></svg></span>
-          <h3>Les bûches de Noël</h3>
-          <p>Deux parfums, vendues entières. Quantités limitées : pensez à réserver tôt.</p>
-          <ul class="noel-liste">
-            <li class="rub">Deux parfums</li>
-            <li>Chocolat-mandarine, 8 parts<b>25,50 €</b></li>
-            <li>Framboise-pistache, 10 parts<b>22 €</b></li>
-          </ul>
-          <p class="noel-limite">Réservation jusqu'au mardi 15 décembre, midi</p>
-        </article>
+      <div class="vitrine" id="vitrine">
+        <div class="vt-salle" aria-hidden="true">
+          <i class="bk" style="--x:8%;--y:30%;--t:120px;--c:#FFB347"></i><i class="bk" style="--x:22%;--y:62%;--t:80px;--c:#FF8A3D"></i>
+          <i class="bk" style="--x:38%;--y:22%;--t:150px;--c:#FFD27A"></i><i class="bk" style="--x:55%;--y:70%;--t:110px;--c:#FFA45C"></i>
+          <i class="bk" style="--x:70%;--y:35%;--t:90px;--c:#FFE1A1"></i><i class="bk" style="--x:88%;--y:58%;--t:140px;--c:#FF9F4A"></i>
+          <i class="bk" style="--x:47%;--y:45%;--t:60px;--c:#FFF0C8"></i><i class="bk" style="--x:15%;--y:80%;--t:70px;--c:#FFC56B"></i>
+          <svg class="vt-sapin" viewBox="0 0 120 170"><path d="M60 6 L104 150 H16 Z" fill="#1F5A32"/><path d="M52 150h16v18H52z" fill="#5A3518"/><g fill="#FFD36E"><circle cx="60" cy="40" r="4"/><circle cx="46" cy="72" r="4"/><circle cx="74" cy="80" r="4"/><circle cx="38" cy="112" r="4"/><circle cx="62" cy="108" r="4"/><circle cx="84" cy="124" r="4"/><circle cx="54" cy="136" r="4"/></g></svg>
+          <svg class="vt-lampe" viewBox="0 0 80 60"><path d="M10 50 Q40 -10 70 50 Z" fill="#2A1A0E"/><ellipse cx="40" cy="52" rx="30" ry="6" fill="#FFD98A"/></svg>
+        </div>
+        <svg class="vt-guirlande" id="vt-guirlande" viewBox="0 0 1000 120" aria-hidden="true"></svg>
+        <div class="vt-etiquettes">
+          <article class="vt-tag" style="--fil:56px;--duree:5.2s;--retard:-1.3s;--angle:2.2deg">
+            <span class="fil" aria-hidden="true"></span>
+            <div class="kraft">
+              <span class="oeillet" aria-hidden="true"></span>
+              <h3>Le menu de Noël</h3>
+              <p class="sous">Tout est à la carte : prenez ce qui vous fait envie.</p>
+              <ul class="ecrit">
+                <li class="rub">Entrées froides</li>
+                <li>Tatin de foie gras<b>16 €</b></li>
+                <li>Truite façon gravlax<b>14 €</b></li>
+                <li class="rub">Entrées chaudes</li>
+                <li>Coquille Saint-Jacques gratinée<b>16,90 €</b></li>
+                <li>Cassolette feuilletée de homard<b>22,90 €</b></li>
+                <li class="rub">Viandes &amp; garnitures</li>
+                <li>Grenadin de veau façon Orloff<b>26,90 €</b></li>
+                <li>Cuisse de pintade au vin chaud<b>23 €</b></li>
+              </ul>
+              <p class="avant">Commandes jusqu'au vendredi 18 décembre</p>
+            </div>
+          </article>
+          <article class="vt-tag" style="--fil:96px;--duree:6.1s;--retard:-3.4s;--angle:1.8deg">
+            <span class="fil" aria-hidden="true"></span>
+            <div class="kraft">
+              <span class="oeillet" aria-hidden="true"></span>
+              <h3>Le foie gras mi-cuit</h3>
+              <p class="sous">Foie gras français, en ballotin, emballé sous vide.</p>
+              <ul class="ecrit">
+                <li>Ballotin de 250 g<b>25 €</b></li>
+                <li>Ballotin de 500 g<b>45 €</b></li>
+                <li>Ballotin de 1 kg<b>90 €</b></li>
+              </ul>
+              <p class="avant">Réservation jusqu'au mardi 15 décembre</p>
+            </div>
+          </article>
+          <article class="vt-tag" style="--fil:40px;--duree:5.7s;--retard:-0.6s;--angle:2.6deg">
+            <span class="fil" aria-hidden="true"></span>
+            <div class="kraft">
+              <span class="oeillet" aria-hidden="true"></span>
+              <h3>Les bûches de Noël</h3>
+              <p class="sous">Vendues entières. Quantités limitées.</p>
+              <ul class="ecrit">
+                <li>Chocolat-mandarine, 8 parts<b>25,50 €</b></li>
+                <li>Framboise-pistache, 10 parts<b>22 €</b></li>
+              </ul>
+              <p class="avant">Réservation jusqu'au mardi 15 décembre, midi</p>
+            </div>
+          </article>
+        </div>
+        <div class="vt-rebord" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 60 V34 C40 18 80 30 120 24 C170 16 210 30 260 26 C320 20 360 8 420 18 C470 26 520 30 570 22 C630 12 680 22 730 26 C790 30 830 14 880 18 C930 22 970 30 1000 26 V60 Z" fill="#F4F1EA"/><path d="M0 60 V44 C120 38 260 46 400 42 C560 38 720 46 1000 42 V60 Z" fill="#DDE3EA"/></svg></div>
+        <canvas class="vt-neige" id="vt-neige" aria-hidden="true"></canvas>
       </div>
       <div class="noel-retrait revele">
         <p><b>Retrait le mercredi 23 décembre, de 14 h à 19 h</b>, au restaurant.<br>Uniquement sur réservation, par téléphone ou directement au restaurant. Le restaurant est fermé les 24 et 25 décembre.</p>
@@ -2746,6 +2805,58 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   })();
 </script>
 <script>
+/* Touche de Noël : active jusqu'au 31 décembre 2026 inclus, puis disparaît seule */
+(function () {
+  if (new Date() >= new Date('2027-01-01T00:00:00')) return;
+  document.documentElement.classList.add('noel-actif');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.createElement('canvas'); cv.className = 'neige-site'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), W, H, fl = [], tel = matchMedia('(max-width: 700px)').matches;
+  function taille() { var dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = tel ? 18 : 36; fl = []; for (var i = 0; i < n; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 1.8, v: 0.2 + Math.random() * 0.45, o: Math.random() * 6.28 }); }
+  function image() { if (document.hidden) { setTimeout(function () { requestAnimationFrame(image); }, 500); return; }
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#FFFFFF';
+    fl.forEach(function (f) { f.y += f.v; f.o += 0.008; f.x += Math.sin(f.o) * 0.25; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } ctx.globalAlpha = 0.5 + f.r / 5; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); });
+    requestAnimationFrame(image); }
+  taille(); addEventListener('resize', taille); requestAnimationFrame(image);
+})();
+</script>
+<script>
+/* Vitrine de Noël : la guirlande s'allume ampoule par ampoule quand on arrive sur le bloc ; neige douce devant la vitre */
+(function () {
+  var v = document.getElementById('vitrine'), svg = document.getElementById('vt-guirlande'); if (!v || !svg) return;
+  var NS = 'http://www.w3.org/2000/svg', COUL = ['#FFD36E', '#FF6B5A', '#7FD48A', '#FFF1C9', '#6FB7FF'], bulbes = [], allume = false;
+  function construire() {
+    var W = Math.max(300, Math.round(svg.getBoundingClientRect().width)), P = W > 700 ? 250 : 170, S = W > 700 ? 52 : 34, pas = W > 700 ? 38 : 30;
+    var y = function (x) { var t = (x % P) / P; return 16 + S * 4 * t * (1 - t); };
+    svg.setAttribute('viewBox', '0 0 ' + W + ' 120'); svg.removeAttribute('preserveAspectRatio'); svg.innerHTML = '';
+    var d = 'M0 ' + y(0); for (var x = 4; x <= W; x += 4) d += ' L' + x + ' ' + y(x);
+    var c = document.createElementNS(NS, 'path'); c.setAttribute('d', d); c.setAttribute('class', 'cable'); svg.appendChild(c);
+    bulbes = []; var n = Math.floor((W - 20) / pas);
+    for (var i = 0; i <= n; i++) {
+      var bx = 10 + i * pas, by = y(bx), g = document.createElementNS(NS, 'g'), col = COUL[i % COUL.length];
+      g.style.setProperty('--c', col); if (allume) g.classList.add('on');
+      g.innerHTML = '<ellipse class="halo" cx="' + bx + '" cy="' + (by + 12) + '" rx="16" ry="18" fill="' + col + '" style="filter:blur(6px)"/><rect x="' + (bx - 3) + '" y="' + (by - 2) + '" width="6" height="6" rx="1" fill="#1A120B"/><ellipse class="ampoule" cx="' + bx + '" cy="' + (by + 11) + '" rx="5" ry="8"/>';
+      svg.appendChild(g); bulbes.push(g);
+    }
+  }
+  construire(); var tr; addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(construire, 150); });
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function allumer() { if (allume) return; allume = true; bulbes.forEach(function (b, k) { setTimeout(function () { b.classList.add('on'); }, calme ? 0 : 140 * k); }); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) allumer(); }, { threshold: 0.25 }).observe(v); else allumer();
+  if (calme) return;
+  var cv = document.getElementById('vt-neige'), ctx = cv && cv.getContext('2d'); if (!ctx) return;
+  var W, H, flocons = [], visible = false;
+  function taille() { var r = v.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(W * H / 9000); flocons = []; for (var i = 0; i < n; i++) flocons.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2.2, v: 0.25 + Math.random() * 0.6, o: Math.random() * 6.28 }); }
+  function image() { if (!visible) return; ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    flocons.forEach(function (f) { f.y += f.v; f.o += 0.01; f.x += Math.sin(f.o) * 0.3; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); });
+    requestAnimationFrame(image); }
+  taille(); addEventListener('resize', taille);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var was = visible; visible = e[0].isIntersecting; if (visible && !was) requestAnimationFrame(image); }).observe(v);
+})();
+</script>
+<script>
 /* site.json (dépôt julienbordin57500/site-double-b), tenu par l'agent « Site internet » du Passe :
    burger du mois, fermetures, congés, nombre d'avis, bandeau d'annonce. Sans réponse, la page garde ce qui est écrit dedans. */
 (function () {
@@ -2773,8 +2884,8 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     if (f) { if (c.fond_flottant) f.style.setProperty('--fond-flottant', c.fond_flottant); if (c.ombre_flottant) f.style.setProperty('--ombre-flottant', c.ombre_flottant); if (c.bord_flottant) f.style.setProperty('--bord-flottant', c.bord_flottant); }
   }
   function annonce(a) {
-    var z = document.getElementById('annonce-site'); if (!z || !a || !a.texte) return;
-    if ((a.du && a.du > auj) || (a.au && a.au < auj)) return;
+    var z = document.getElementById('annonce-site'); if (!z || !a) return;
+    a = [].concat(a).filter(function (x) { return x && x.texte && !(x.du && x.du > auj) && !(x.au && x.au < auj); })[0]; if (!a) return;
     z.textContent = '';
     var t = document.createElement(a.lien ? 'a' : 'span'); t.textContent = a.texte; if (a.lien) t.href = a.lien; z.appendChild(t); z.hidden = false;
   }

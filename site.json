@@ -1,12 +1,20 @@
 {
   "maj": "2026-11-28",
   "note": "Lu par la page d'accueil du site (sans WordPress). Tenu par l'agent « Site internet » du Passe.",
-  "annonce": {
-    "texte": "Noël à emporter : menu, foie gras, bûches · retrait le 23 déc. →",
-    "lien": "#noel",
-    "du": "2026-11-28",
-    "au": "2026-12-23"
-  },
+  "annonce": [
+    {
+      "texte": "Noël à emporter : réservez avant le 15 décembre →",
+      "lien": "#noel",
+      "du": "2026-11-28",
+      "au": "2026-12-15"
+    },
+    {
+      "texte": "Menu de Noël à emporter : commandes jusqu'au vendredi 18 décembre →",
+      "lien": "#noel",
+      "du": "2026-12-16",
+      "au": "2026-12-18"
+    }
+  ],
   "burger": {
     "depuis": "2026-12-01",
     "nom_mois": "Décembre",
