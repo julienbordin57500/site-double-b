@@ -2843,7 +2843,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   construire(); var tr; addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(construire, 150); });
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function allumer() { if (allume) return; allume = true; bulbes.forEach(function (b, k) { setTimeout(function () { b.classList.add('on'); }, calme ? 0 : 140 * k); }); }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) allumer(); }, { threshold: 0.25 }).observe(v); else allumer();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) allumer(); }, { threshold: 0, rootMargin: '0px 0px -30% 0px' }).observe(svg); else allumer();
   if (calme) return;
   var cv = document.getElementById('vt-neige'), ctx = cv && cv.getContext('2d'); if (!ctx) return;
   var W, H, flocons = [], visible = false;
