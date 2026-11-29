@@ -1,10 +1,10 @@
 {
-  "semaine": "Du 23 au 27 novembre 2026",
+  "semaine": "Du 30 novembre au 4 décembre 2026",
   "jours": [
-    { "jour": "Lundi",    "plat": "Wrap chicken tenders, crudités", "prix": "11,50 €" },
-    { "jour": "Mardi",    "plat": "Rougail saucisse, riz parfumé", "prix": "11,50 €" },
-    { "jour": "Mercredi", "plat": "Lasagne piémontaise, salade de saison", "prix": "11,50 €" },
-    { "jour": "Jeudi",    "plat": "Pot-au-feu grand-mère, pommes de terre rôties", "prix": "14,50 €" },
-    { "jour": "Vendredi", "plat": "Paella", "prix": "15,90 €" }
+    { "jour": "Lundi",    "plat": "Risotto croustillant, bœuf sauce tomate", "prix": "11,50 €" },
+    { "jour": "Mardi",    "plat": "Boudin aux pommes, purée de céleri", "prix": "11,50 €" },
+    { "jour": "Mercredi", "plat": "Jambon poêlé, crème de champignons, tartelette butternut, patate douce et légumes d’hiver", "prix": "12,90 €" },
+    { "jour": "Jeudi",    "plat": "Bouchée à la reine, frites maison", "prix": "14,90 €" },
+    { "jour": "Vendredi", "plat": "Chili sin carne (VG)", "prix": "11,50 €" }
   ]
 }
