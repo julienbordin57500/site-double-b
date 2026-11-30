@@ -1489,12 +1489,68 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     .nc-bouton { width: 100%; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) { .barre .btn-noel svg, .point-notif, .nc-noeud { animation: none; } }
+  /* ——— Intro remise le 30 nov. 2026 (demandée par Julien) : une fois par jour, plus rapide qu'avant ——— */
+  body.intro-en-cours { overflow: hidden; }
+  body.intro-en-cours .flottant-mois, body.intro-en-cours .actions-mobile { display: none !important; }
+  /* Sécurité : si le script ne tourne pas, l'intro s'efface d'elle-même après 5 s */
+  #intro { position: fixed; inset: 0; z-index: 100; pointer-events: auto; animation: secours 0s 5s forwards; }
+  @keyframes secours { to { visibility: hidden; pointer-events: none } }
+  #intro[hidden] { display: none !important; }
+  .feuille { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 55% 45% at 100% 0%, rgba(247, 179, 47, 0.55), rgba(247, 179, 47, 0) 70%),
+      radial-gradient(ellipse 55% 45% at 0% 100%, rgba(247, 179, 47, 0.4), rgba(247, 179, 47, 0) 70%),
+      radial-gradient(ellipse at 50% 45%, #FBF8F2 0%, #F1ECE3 70%, #E9E2D6 100%);
+    display: grid; place-items: center; will-change: transform; }
+  .feuille .tel, .feuille .adr { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; letter-spacing: 0.32em; color: rgba(28, 28, 28, 0.7); font-size: clamp(11px, 1.2vw, 15px); opacity: 0; transition: opacity 0.4s; }
+  .feuille .tel { top: 9vh; }
+  .feuille .adr { bottom: 8vh; line-height: 1.9; }
+  .feuille .adr span { display: block; color: rgba(28, 28, 28, 0.45); }
+  .feuille.infos .tel, .feuille.infos .adr { opacity: 1; }
+  .feuille .scene { position: relative; width: min(78vw, 640px); }
+  .feuille .logo { width: 100%; }
+  .feuille .anim { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+  .feuille.monte .anim { animation: tombe 0.48s cubic-bezier(0.3, 1.45, 0.5, 1) both; animation-delay: var(--d, 0s); }
+  .feuille.fini .anim { opacity: 1; animation: none; }
+  @keyframes tombe { 0% { opacity: 0; transform: translateY(-260px) scale(0.9) } 40% { opacity: 1 } 100% { opacity: 1; transform: none } }
+  .fumee { position: absolute; left: 21%; bottom: 98%; width: 14%; height: 75%; overflow: visible; opacity: 0; transition: opacity 0.6s;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 65%, transparent 100%); mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 65%, transparent 100%); }
+  .feuille.infos .fumee { opacity: 1; }
+  .fumee path { fill: none; stroke: rgba(28, 28, 28, 0.16); stroke-width: 9; stroke-linecap: round; filter: blur(3px); stroke-dasharray: 60 240; animation: volute 2.4s linear infinite; }
+  .fumee path:nth-child(2) { animation-delay: -0.8s; stroke: rgba(28, 28, 28, 0.11); }
+  .fumee path:nth-child(3) { animation-delay: -1.6s; }
+  @keyframes volute { from { stroke-dashoffset: 300 } to { stroke-dashoffset: 0 } }
+  .ligne-coupe { position: absolute; left: 0; top: 0; height: 2px; background: rgba(28, 28, 28, 0.55); transform-origin: 0 50%; z-index: 4; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
+  .couteau { position: absolute; left: 0; top: 0; width: min(70vw, 620px); z-index: 5; filter: drop-shadow(0 18px 22px rgba(60, 30, 0, 0.35)); }
+  #passer { position: absolute; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 6; font: 600 13px var(--f-texte); letter-spacing: 0.08em; color: rgba(28, 28, 28, 0.6); background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(28, 28, 28, 0.15); border-radius: 99px; padding: 9px 16px; cursor: pointer; backdrop-filter: blur(6px); }
+  #passer:hover { color: var(--encre); }
 </style>
 
 <!-- Logo en symbole : couleurs pilotées par --logo-encre et --logo-jaune -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs-logo"></defs></svg>
 
 
+<div id="intro" aria-hidden="true">
+  <div class="feuille" id="feuille">
+    <div class="tel">06 13 10 05 03</div>
+    <div class="scene">
+      <svg class="fumee" viewBox="0 0 100 300" preserveAspectRatio="none">
+        <path d="M50 300 C20 250 80 210 50 160 C20 110 80 70 50 0"/>
+        <path d="M35 300 C5 240 65 200 35 150 C5 100 65 60 35 0"/>
+        <path d="M65 300 C35 250 95 200 65 150 C35 100 95 60 65 0"/>
+      </svg>
+      <div id="logo-intro"></div>
+    </div>
+    <div class="adr">59 Avenue Foch<span>57730 Folschviller</span></div>
+  </div>
+  <button id="passer" type="button">Passer l'intro</button>
+</div>
+<script>
+/* Intro une fois par jour : si elle a déjà été vue aujourd'hui (ou arrivée sur une rubrique précise), on la cache tout de suite, sans éclair */
+(function () { var d = new Date(), j = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), vu = false;
+  try { vu = localStorage.getItem('doubleb-intro-jour') === j; } catch (e) {}
+  if (vu || location.hash.length > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('intro').hidden = true;
+  else document.body.classList.add('intro-en-cours'); })();
+</script>
 <div class="annonce-site" id="annonce-site" hidden></div>
 <header class="barre">
   <div class="cadre">
@@ -2379,7 +2435,114 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     sym.id = 'logo-sym'; sym.setAttribute('viewBox', '205 578 1660 682');
     sym.innerHTML = racine.innerHTML;
     $('#defs-logo').appendChild(sym);
+    // Copie complète pour l'intro : chaque pièce garde sa classe .anim pour tomber à son tour (plus rapide depuis le 30 nov.)
+    const li = $('#logo-intro'); if (!li) return;
+    const intro = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    intro.setAttribute('viewBox', '205 578 1660 682'); intro.setAttribute('class', 'logo');
+    intro.innerHTML = racine.innerHTML;
+    const ordre = ['poele', 'pain_bas', 'steak', 'trait', 'pain_haut', 'd', 'o', 'u', 'b', 'l', 'e', 'B'];
+    intro.querySelectorAll('.anim').forEach((g) => { const k = ordre.indexOf(g.dataset.role); g.style.setProperty('--d', (k < 5 ? k * 0.08 : 0.36 + (k - 5) * 0.045) + 's'); });
+    li.appendChild(intro);
   }).catch(() => {});
+
+  // ——— Couteau dessiné : lame acier, mitre, manche noir à trois rivets ———
+  const COUTEAU = `<svg class="couteau" viewBox="0 0 900 140" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-lame" x1="0" y1="28" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#8A9097"/><stop offset="0.18" stop-color="#F5F7F9"/><stop offset="0.5" stop-color="#C3C8CD"/><stop offset="0.82" stop-color="#EEF1F3"/><stop offset="1" stop-color="#7D838A"/>
+      </linearGradient>
+      <linearGradient id="g-manche" x1="0" y1="38" x2="0" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A3A3A"/><stop offset="0.4" stop-color="#151515"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    </defs>
+    <rect x="0" y="40" width="252" height="60" rx="28" fill="url(#g-manche)"/>
+    <circle cx="62" cy="70" r="7" fill="#C9CDD1"/><circle cx="128" cy="70" r="7" fill="#C9CDD1"/><circle cx="194" cy="70" r="7" fill="#C9CDD1"/>
+    <rect x="246" y="32" width="26" height="76" rx="7" fill="url(#g-lame)"/>
+    <path d="M270 30 L812 30 Q872 34 900 46 Q858 98 690 110 L270 110 Z" fill="url(#g-lame)"/>
+    <path d="M272 106 L690 106 Q852 96 896 50" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+  </svg>`;
+
+  // ——— L'intro : la feuille, le logo qui se monte, le couteau qui coupe (environ 2,7 s, contre 4 s avant) ———
+  async function jouerIntro() {
+    const intro = $('#intro'), feuille = $('#feuille');
+    document.body.classList.add('intro-en-cours');
+    let fini = false;
+    const terminer = () => {
+      if (fini) return; fini = true;
+      intro.hidden = true; document.body.classList.remove('intro-en-cours');
+      try { const d = new Date(); localStorage.setItem('doubleb-intro-jour', d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()); } catch (e) {}
+      ouvrirSalle();
+    };
+    $('#passer').addEventListener('click', terminer);
+    // Sécurité : si le téléphone met l'animation en pause (onglet changé, appli Instagram…), l'intro se termine quand même
+    setTimeout(terminer, 4800);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) terminer(); });
+    await Promise.race([logoPret, attendre(1200)]);
+    if (fini) return;
+    await attendre(100); feuille.classList.add('monte');
+    await attendre(800); feuille.classList.add('infos');
+    await attendre(500); if (fini) return;
+
+    // Géométrie de la coupe : une droite qui monte vers la droite, passant par le centre de l'écran
+    const L = innerWidth, H = innerHeight, pente = -0.22, cx = L / 2, cy = H / 2;
+    const y = (x) => cy + pente * (x - cx);
+    const angle = Math.atan(pente) * 180 / Math.PI;
+    const longueur = Math.hypot(L, L * pente) + 200;
+    const ligne = document.createElement('div'); ligne.className = 'ligne-coupe';
+    ligne.style.cssText = `width:${longueur}px;transform:translate(-100px,${y(-100)}px) rotate(${angle}deg) scaleX(0)`;
+    intro.appendChild(ligne);
+    intro.insertAdjacentHTML('beforeend', COUTEAU);
+    const couteau = $('.couteau', intro), lc = couteau.getBoundingClientRect().width;
+    const pointeY = lc * (46 / 900);
+    const t0 = performance.now(), duree = 520;
+    await new Promise((ok) => {
+      (function pas(t) {
+        const p = Math.min((t - t0) / duree, 1), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        const xPointe = -200 + e * (L + lc + 400);
+        couteau.style.transform = `translate(${xPointe - lc}px, ${y(xPointe) - pointeY}px) rotate(${angle}deg)`;
+        couteau.style.transformOrigin = `100% ${pointeY}px`;
+        ligne.style.transform = `translate(-100px,${y(-100)}px) rotate(${angle}deg) scaleX(${Math.min(1, Math.max(0, (xPointe + 100) / longueur))})`;
+        if (p < 1 && !fini) requestAnimationFrame(pas); else ok();
+      })(t0);
+    });
+    if (fini) return;
+
+    // La feuille se sépare en deux moitiés qui s'envolent
+    const haut = feuille.cloneNode(true), bas = feuille.cloneNode(true);
+    [haut, bas].forEach((f) => { f.classList.remove('monte'); f.classList.add('fini'); f.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); f.removeAttribute('id'); });
+    haut.style.clipPath = `polygon(0 0, ${L}px 0, ${L}px ${y(L)}px, 0 ${y(0)}px)`;
+    bas.style.clipPath = `polygon(0 ${y(0)}px, ${L}px ${y(L)}px, ${L}px ${H}px, 0 ${H}px)`;
+    intro.append(haut, bas); feuille.remove(); ligne.remove(); couteau.remove();
+    intro.style.pointerEvents = 'none';
+    ouvrirSalle();
+    const opts = { duration: 700, easing: 'cubic-bezier(0.55, 0, 0.75, 0.2)', fill: 'forwards' };
+    haut.animate([{ transform: 'none' }, { transform: `translate(-4%, -${H * 0.9}px) rotate(-5deg)` }], opts);
+    const a = bas.animate([{ transform: 'none' }, { transform: `translate(4%, ${H * 0.9}px) rotate(4deg)` }], opts);
+    await a.finished.catch(() => {});
+    terminer();
+  }
+
+  // ——— Après l'intro, la lampe descend au bout de son fil, rebondit une fois, se balance et s'allume ———
+  let salleOuverte = false;
+  function ouvrirSalle() {
+    if (salleOuverte) return; salleOuverte = true;
+    const lampe = $('#lampe'), cone = lampe && $('.cone', lampe), lueur = $('#lueur-mur'); if (!cone || calme) return;
+    const H = lampe.getBoundingClientRect().height, depart = -0.34 * H;
+    const z = 0.42, w = 8.5, wd = w * Math.sqrt(1 - z * z);
+    const descente = (s) => depart * Math.exp(-z * w * s) * (Math.cos(wd * s) + (z * w / wd) * Math.sin(wd * s));
+    const bosse = (s, c, l) => Math.exp(-Math.pow((s - c) / l, 2));
+    const lumiere = (s) => { if (s <= 0) return 0; const monte = 1 - Math.pow(1 - Math.min(s / 0.9, 1), 3); return Math.max(0, monte * (1 - 0.55 * bosse(s, 0.22, 0.06) - 0.35 * bosse(s, 0.48, 0.07))); };
+    const cibleC = parseFloat(getComputedStyle(cone).opacity) || 1, cibleL = parseFloat(getComputedStyle(lueur).opacity) || 1;
+    let t0 = null;
+    function image(maintenant) {
+      if (t0 === null) t0 = maintenant;
+      const s = (maintenant - t0) / 1000;
+      const angle = 2.4 * Math.exp(-s / 1.4) * Math.sin(s * 3.6);
+      lampe.style.transform = `translateY(${descente(s).toFixed(2)}px) rotate(${angle.toFixed(3)}deg)`;
+      // la lumière s'allume par-dessus l'ambiance du moment (fourneaux éteints, soir…), puis on rend la main aux styles
+      const l = lumiere(s - 0.45); cone.style.opacity = String(l * cibleC); lueur.style.opacity = String(l * cibleL);
+      if (s < 3) requestAnimationFrame(image); else { lampe.style.transform = ''; cone.style.opacity = ''; lueur.style.opacity = ''; }
+    }
+    requestAnimationFrame(image);
+  }
 
   // ——— Ouvert / fermé, et le jour du plat du jour ———
   const HORAIRES = { 1: [[705, 840]], 2: [[705, 840], [1140, 1260]], 3: [[705, 840], [1140, 1260]], 4: [[705, 840], [1140, 1260]], 5: [[705, 840], [1140, 1260]] };
@@ -2665,6 +2828,8 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     document.querySelectorAll('.macaron.m-mois').forEach((m) => { m.classList.add('attend'); tampons.observe(m); });
   }
 
+  // ——— Lancement de l'intro (le petit script juste après #intro l'a déjà cachée si elle a été vue aujourd'hui) ———
+  if (!$('#intro').hidden) jouerIntro();
   // ——— Arrivée sur une section précise (ex. anciennes pages « carte » et « contact ») : on y va directement ———
   const cible = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
   if (cible && cible.tagName !== 'DIALOG') { const aller = () => cible.scrollIntoView({ behavior: 'instant' }); aller(); addEventListener('load', aller); }
