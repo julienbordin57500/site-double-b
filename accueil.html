@@ -568,7 +568,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   h1, h2, h3 { font-family: var(--f-titre); text-wrap: balance; margin: 0; letter-spacing: -0.02em; line-height: 1; }
   p { margin: 0; }
   .cadre { max-width: var(--largeur); margin: 0 auto; padding-left: var(--gouttiere-g); padding-right: var(--gouttiere-d); }
-  .surtitre { font-family: var(--f-texte); font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--jaune); }
+  .surtitre { font-family: var(--f-texte); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--jaune); }
   .prix { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* Grain de pellicule, comme dans les vidéos */
@@ -587,7 +587,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 
 
   /* ——— Barre du haut ——— */
-  .barre .lien-noel { color: #1E6B45; font-weight: 800; }
+  .barre .lien-noel { color: #1E6B45; font-weight: 700; }
   /* Touche de Noël sur tout le site (28 nov. 2026) : seulement avec html.noel-actif, retiré tout seul le 1er janvier 2027 */
   html.noel-actif .barre { position: sticky; }
   html.noel-actif .barre::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 16px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22140%22%20height%3D%2216%22%20viewBox%3D%220%200%20140%2016%22%3E%3Cpath%20d%3D%22M0%203%20Q35%2012%2070%203%20T140%203%22%20fill%3D%22none%22%20stroke%3D%22%232A1D14%22%20stroke-width%3D%221.4%22/%3E%3Cg%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%23FFD36E%22/%3E%3Cellipse%20cx%3D%2252%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%23FF6B5A%22/%3E%3Cellipse%20cx%3D%2288%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%237FD48A%22/%3E%3Cellipse%20cx%3D%22122%22%20cy%3D%229%22%20rx%3D%222.6%22%20ry%3D%223.6%22%20fill%3D%22%236FB7FF%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / 140px 16px; animation: guirlande-scintille 2.8s ease-in-out infinite alternate; }
@@ -622,7 +622,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .lueur-mur { position: absolute; left: calc(var(--gouttiere-g) + 8% + 260px); top: 300px; width: 900px; height: 560px; translate: -50% 0; border-radius: 50%; pointer-events: none; z-index: 0;
     background: radial-gradient(closest-side, rgba(255, 214, 140, 0.16), rgba(247, 179, 47, 0.05) 55%, transparent); opacity: 1; }
   .texte-ouverture { position: relative; z-index: 2; padding-top: 230px; }
-  .ouverture h1 { font-size: clamp(46px, 7.2vw, 96px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.92; color: var(--neon-blanc); margin-top: 18px; }
+  .ouverture h1 { font-size: clamp(46px, 7.2vw, 96px); font-weight: 700; letter-spacing: -0.035em; line-height: 0.92; color: var(--neon-blanc); margin-top: 18px; }
   .ouverture h1 em { font-style: normal; color: var(--jaune); text-shadow: 0 0 1px #FFF, 0 0 14px rgba(247, 179, 47, 0.7), 0 0 40px rgba(247, 179, 47, 0.35); }
   .ouverture .chapeau { margin-top: 24px; max-width: 30em; font-size: 19px; color: var(--doux-nuit); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
@@ -675,7 +675,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   /* ——— Feuille crème coupée en biais ——— */
   .papier { position: relative; background: var(--creme); color: var(--encre); padding-block: calc(var(--biais) + 90px) calc(var(--biais) + 90px); clip-path: polygon(0 var(--biais), 100% 0, 100% calc(100% - var(--biais)), 0 100%); margin-block: -40px; }
   .papier .surtitre { color: #B57A0C; }
-  .papier h2 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 800; letter-spacing: -0.035em; }
+  .papier h2 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.035em; }
   .entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 40px; margin-bottom: 48px; }
   .entete .gauche { display: grid; gap: 14px; }
   .entete p { max-width: 28em; color: var(--doux-creme); }
@@ -731,7 +731,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .nouveaute .date p { color: var(--doux-nuit); }
   /* Décompte en direct jusqu'au dernier service du Korean Crispy */
   .decompte { display: grid; gap: 10px; width: 100%; max-width: 380px; }
-  .decompte-titre { font: 700 13px var(--f-texte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--jaune); }
+  .decompte-titre { font: 600 15px var(--f-texte); letter-spacing: 0.01em; color: var(--jaune); }
   .decompte-cases { display: flex; gap: 10px; }
   .decompte-cases div { min-width: 70px; display: grid; justify-items: center; gap: 4px; padding: 12px 8px 10px; border-radius: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(247, 179, 47, 0.35); box-shadow: inset 0 0 22px rgba(247, 179, 47, 0.08); }
   .decompte-cases b { font: 800 34px/1 var(--f-titre); color: #FFF3C4; font-variant-numeric: tabular-nums; text-shadow: 0 0 2px #fff, 0 0 14px rgba(247, 179, 47, 0.85), 0 0 34px rgba(247, 179, 47, 0.4); }
@@ -751,10 +751,10 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   @keyframes pulse { 50% { box-shadow: 0 0 0 1px rgba(255, 244, 224, 0.25), 0 0 46px rgba(200, 50, 43, 0.8); } }
   .ruban { position: absolute; left: -10px; top: -10px; width: 150px; height: 150px; overflow: hidden; z-index: 2; border-radius: 30px 0 0 0; }
   .ruban span { position: absolute; left: -44px; top: 34px; width: 210px; transform: rotate(-45deg); text-align: center; font: 800 13px var(--f-texte); letter-spacing: 0.18em; text-transform: uppercase; color: var(--encre); background: var(--jaune); padding: 8px 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
-  .nouveaute h2 { font-size: clamp(48px, 6.4vw, 88px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.9; margin-top: 16px; color: var(--neon-blanc); }
+  .nouveaute h2 { font-size: clamp(48px, 6.4vw, 88px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; margin-top: 16px; color: var(--neon-blanc); }
   .nouveaute h2 span { display: block; color: var(--jaune); }
   .nouveaute .date { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
-  .calendrier { width: 64px; flex: none; border-radius: 12px; overflow: hidden; text-align: center; background: var(--creme); color: var(--encre); font-weight: 800; line-height: 1; }
+  .calendrier { width: 64px; flex: none; border-radius: 12px; overflow: hidden; text-align: center; background: var(--creme); color: var(--encre); font-weight: 700; line-height: 1; }
   .calendrier small { display: block; background: var(--jaune); font-size: 11px; letter-spacing: 0.1em; padding: 5px 0; }
   .calendrier b { display: block; font: 800 28px var(--f-titre); padding: 6px 0 2px; }
   .calendrier i { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.1em; padding-bottom: 6px; color: var(--doux-creme); }
@@ -791,7 +791,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     -webkit-mask: conic-gradient(from 135deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 9px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat;
     mask: conic-gradient(from 135deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 9px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat; }
   .ticket-haut { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px dashed rgba(28, 28, 28, 0.25); font: 700 11px var(--f-texte); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(28, 28, 28, 0.45); }
-  .jour h3 { font-size: 31px; font-weight: 800; letter-spacing: -0.035em; color: var(--c); text-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
+  .jour h3 { font-size: 31px; font-weight: 700; letter-spacing: -0.035em; color: var(--c); text-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
   .jour p { flex: 1; font-size: 16px; line-height: 1.42; color: var(--encre); }
   .ticket-bas { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px dashed rgba(28, 28, 28, 0.25); }
   .jour .prix { font: 800 21px var(--f-titre); color: var(--encre); font-variant-numeric: tabular-nums; }
@@ -870,7 +870,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .couv-sommaire button { font: 600 13px var(--f-texte); color: var(--texte-nuit); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 99px; padding: 7px 12px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
   .couv-sommaire button::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); vertical-align: 1px; }
   .couv-sommaire button:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--c); }
-  .couv-astuce { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(237, 230, 218, 0.45); }
+  .couv-astuce { font-size: 13px; color: rgba(237, 230, 218, 0.45); }
   .pied-page { gap: 10px; }
   .pied-page button { font: 700 14px var(--f-texte); border-radius: 99px; cursor: pointer; transition: transform 0.2s, background 0.2s; }
   .pp-prec { border: 1.5px solid var(--trait-creme); background: transparent; color: var(--doux-creme); padding: 9px 14px; }
@@ -935,7 +935,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .boissons { grid-column: 1 / -1; columns: 3 260px; column-gap: 48px; }
   .mention-alcool { column-span: all; margin: 18px 0 0; font-size: 12.5px; font-style: italic; opacity: 0.7; }
   .boissons section { break-inside: avoid; margin-bottom: 30px; }
-  .boissons h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .boissons h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
   .allergenes { display: flex; gap: 12px; align-items: flex-start; margin: 34px 0 0; padding: 16px 18px; border-radius: 16px; border: 1px dashed var(--trait-creme); color: var(--doux-creme); font-size: 15px; line-height: 1.5; max-width: 720px; }
   .allergenes b { color: var(--encre); font-weight: 700; }
   .allergenes svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: #C9851A; stroke-width: 2; stroke-linecap: round; }
@@ -978,7 +978,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   @keyframes bonOuvre { from { opacity: 0; transform: translateY(30px) scale(0.96) } }
   .bc-in { padding: 30px 28px 26px; position: relative; }
   .bc-fermer { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--trait-nuit); background: rgba(255, 255, 255, 0.06); color: var(--texte-nuit); font-size: 22px; line-height: 1; cursor: pointer; }
-  .bc-sur { font: 700 12px var(--f-texte); letter-spacing: 0.3em; text-transform: uppercase; color: var(--jaune); }
+  .bc-sur { font: 600 14px var(--f-texte); letter-spacing: 0.01em; color: var(--jaune); }
   #bon-cadeau h2 { margin: 6px 0 4px; font: 800 clamp(28px, 6vw, 36px)/1.05 var(--f-titre); letter-spacing: -0.02em; color: var(--neon-blanc); }
   #bon-cadeau h2 em { font-style: normal; color: var(--jaune); text-shadow: 0 0 20px rgba(247, 179, 47, 0.5); }
   .bc-intro { margin: 0 0 18px; color: var(--doux-nuit); font-size: 15px; }
@@ -1031,7 +1031,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   /* ——— 2. Plat du jour en haut de l'accueil : écrit dans la lumière de la lampe (rempli par semaine.json) ——— */
   .plat-auj { display: block; margin: 22px 0 0; text-decoration: none; color: inherit; max-width: 34em; }
   .plat-auj[hidden] { display: none; }
-  .plat-auj .pa-quand { display: inline-flex; align-items: center; gap: 10px; font: 700 12px var(--f-texte); letter-spacing: 0.28em; text-transform: uppercase; color: var(--jaune); }
+  .plat-auj .pa-quand { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--f-texte); letter-spacing: 0.01em; color: var(--jaune); }
   .plat-auj .pa-quand i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, #F7B32F); box-shadow: 0 0 10px var(--c, #F7B32F); animation: clignote 1.6s ease-in-out infinite; }
   .plat-auj .pa-plat { display: block; position: relative; width: fit-content; margin: 8px 0 0; font: 700 clamp(22px, 2.6vw, 32px)/1.15 var(--f-titre); letter-spacing: -0.015em; color: #FFF1D6;
     text-shadow: 0 0 1px rgba(255, 255, 255, 0.6), 0 0 22px rgba(255, 210, 130, 0.45); }
@@ -1127,7 +1127,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .soiree.moules .quand { color: #9EC3FF; }
   .soiree { position: relative; border-radius: 26px; padding: 30px 28px 28px; min-height: 340px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; color: var(--creme); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .soiree:hover { transform: translateY(-6px) rotate(-0.6deg); }
-  .soiree h3 { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; }
+  .soiree h3 { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 0.98; }
   .soiree p { font-size: 15.5px; opacity: 0.85; }
   .soiree .quand { margin-top: auto; font: 700 13px var(--f-texte); letter-spacing: 0.12em; text-transform: uppercase; }
 
@@ -1163,7 +1163,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .nombre-avis { display: grid; justify-items: start; padding-left: 34px; border-left: 1px solid var(--trait-nuit); }
   .nombre-avis b { font: 800 72px/0.95 var(--f-titre); color: var(--neon-blanc); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 0 26px rgba(255, 233, 184, 0.35); }
   .nombre-avis small { color: var(--doux-nuit); font-size: 14px; }
-  .nombre-avis small:first-child { color: var(--jaune); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; }
+  .nombre-avis small:first-child { color: var(--jaune); font-weight: 600; font-size: 14px; }
   .note-google { display: flex; align-items: center; gap: 16px; }
   .note-google b { font: 800 72px/1 var(--f-titre); color: var(--jaune); letter-spacing: -0.04em; text-shadow: 0 0 30px rgba(247, 179, 47, 0.45); }
   .note-google small { display: block; color: var(--doux-nuit); font-size: 14px; }
@@ -1246,7 +1246,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   /* ——— Demande de devis (privatisation, groupes, traiteur) : une feuille crème posée sur le mur sombre ——— */
   .devis .cadre { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
   .devis-texte { display: grid; gap: 22px; position: sticky; top: 110px; }
-  .devis h2 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 800; letter-spacing: -0.035em; color: var(--neon-blanc); }
+  .devis h2 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.035em; color: var(--neon-blanc); }
   .devis h2 em { font-style: normal; color: var(--jaune); }
   .devis-texte > p { color: var(--doux-nuit); max-width: 30em; }
   .devis-points { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -1259,7 +1259,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .devis-form { color-scheme: light; background: var(--creme); color: var(--encre); border-radius: 26px; padding: 34px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 16px; box-shadow: 0 0 0 1px rgba(247, 179, 47, 0.25), 0 50px 100px -40px rgba(0, 0, 0, 0.9); transform: rotate(0.4deg); }
   .devis-form .champ { display: grid; gap: 7px; min-width: 0; }
   .devis-form .large { grid-column: 1 / -1; }
-  .devis-form label, .devis-form legend { font: 700 13px var(--f-texte); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(28, 28, 28, 0.72); padding: 0; }
+  .devis-form label, .devis-form legend { font: 600 14px var(--f-texte); color: rgba(28, 28, 28, 0.72); padding: 0; }
   .devis-form label small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--doux-creme); }
   .devis-form input, .devis-form select, .devis-form textarea { width: 100%; min-width: 0; font: 500 16px var(--f-texte); color: var(--encre); background: #FFFDF8; border: 1.5px solid rgba(28, 28, 28, 0.2); border-radius: 14px; padding: 13px 14px; min-height: 50px; -webkit-appearance: none; appearance: none; transition: border-color 0.2s, box-shadow 0.2s; }
   .devis-form select { padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231C1C1C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; background-size: 12px 8px; }
@@ -1285,7 +1285,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .devis-etat a { font-weight: 700; }
   .devis-etat[hidden], .devis-merci[hidden] { display: none; }
   .devis-merci { grid-column: 1 / -1; display: grid; gap: 14px; justify-items: start; padding: 20px 4px; }
-  .devis-merci h3 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -0.03em; }
+  .devis-merci h3 { font-size: clamp(30px, 4vw, 44px); font-weight: 700; letter-spacing: -0.03em; }
   .devis-merci p { color: var(--doux-creme); max-width: 30em; }
   .devis-merci button { border: 0; background: none; padding: 0; cursor: pointer; font: 700 15px var(--f-texte); color: var(--encre); text-decoration: underline; text-decoration-color: var(--jaune); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   /* Tant que le formulaire est à l'écran, la pastille « Burger du mois » ne doit pas recouvrir le bouton d'envoi */
@@ -1392,7 +1392,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 
   /* Noël à emporter (28 nov. 2026) : se cache seul après le retrait du 23 déc. (data-fin) */
   .noel { background: #1E3A2A; color: var(--creme); position: relative; overflow: hidden; padding-block: 140px 120px; }
-  .noel h2 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+  .noel h2 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 700; letter-spacing: -0.035em; line-height: 0.95; }
   @media (max-width: 700px) { .noel { padding-block: 90px 80px; } .noel-carte { padding: 24px 20px 20px; } .noel-carte h3 { font-size: 25px; } }
   .noel::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
     background-image: radial-gradient(circle, rgba(247,179,47,0.55) 1.2px, transparent 1.6px), radial-gradient(circle, rgba(244,238,227,0.35) 1px, transparent 1.4px);
@@ -1456,7 +1456,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .noel-retrait .bouton { flex-shrink: 0; }
   @media (max-width: 980px) { .noel-cartes { grid-template-columns: minmax(0, 1fr); } }
   /* 30 nov. 2026 : bouton « Menu de Noël » en haut (point rouge), bon cadeau rangé dans la section Noël */
-  .barre .btn-noel { color: #1E6B45; border-color: #1E6B45; font-weight: 800; }
+  .barre .btn-noel { color: #1E6B45; border-color: #1E6B45; font-weight: 700; }
   .barre .btn-noel:hover { background: rgba(30, 107, 69, 0.12); }
   .barre .btn-noel svg { animation: sapin-bouge 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
   @keyframes sapin-bouge { 0%, 80%, 100% { transform: rotate(0) } 86% { transform: rotate(-9deg) } 92% { transform: rotate(7deg) } }
