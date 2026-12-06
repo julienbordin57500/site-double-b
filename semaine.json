@@ -1,10 +1,10 @@
 {
-  "semaine": "Du 30 novembre au 4 décembre 2026",
+  "semaine": "Du 7 au 11 décembre 2026",
   "jours": [
-    { "jour": "Lundi",    "plat": "Risotto croustillant, bœuf sauce tomate", "prix": "11,50 €" },
-    { "jour": "Mardi",    "plat": "Boudin aux pommes, purée de céleri", "prix": "11,50 €" },
-    { "jour": "Mercredi", "plat": "Jambon poêlé, crème de champignons, tartelette butternut, patate douce et légumes d’hiver", "prix": "12,90 €" },
-    { "jour": "Jeudi",    "plat": "Bouchée à la reine, frites maison", "prix": "14,90 €" },
-    { "jour": "Vendredi", "plat": "Chili sin carne 🌱", "prix": "11,50 €" }
+    { "jour": "Lundi",    "plat": "Hachis parmentier, salade de saison", "prix": "11,50 €" },
+    { "jour": "Mardi",    "plat": "Pilon de poulet à l’asiatique, nouilles aux légumes", "prix": "12,50 €" },
+    { "jour": "Mercredi", "plat": "Pomme de terre au four façon raclette, jambon cru et salade", "prix": "11,50 €" },
+    { "jour": "Jeudi",    "plat": "Paupiette de bœuf sauce ragoût, chou rouge confit et purée de pommes de terre", "prix": "14,00 €" },
+    { "jour": "Vendredi", "plat": "Risotto butternut et champignons", "prix": "11,50 €" }
   ]
 }
