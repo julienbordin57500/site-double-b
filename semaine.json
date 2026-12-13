@@ -1,10 +1,10 @@
 {
-  "semaine": "Du 7 au 11 décembre 2026",
+  "semaine": "Du 14 au 18 décembre 2026",
   "jours": [
-    { "jour": "Lundi",    "plat": "Hachis parmentier, salade de saison", "prix": "11,50 €" },
-    { "jour": "Mardi",    "plat": "Pilon de poulet à l’asiatique, nouilles aux légumes", "prix": "12,50 €" },
-    { "jour": "Mercredi", "plat": "Pomme de terre au four façon raclette, jambon cru et salade", "prix": "11,50 €" },
-    { "jour": "Jeudi",    "plat": "Paupiette de bœuf sauce ragoût, chou rouge confit et purée de pommes de terre", "prix": "14,00 €" },
-    { "jour": "Vendredi", "plat": "Risotto butternut et champignons", "prix": "11,50 €" }
+    { "jour": "Lundi",    "plat": "Diots de Savoie, gratin de pommes de terre à la crème, salade de saison", "prix": "11,50 €" },
+    { "jour": "Mardi",    "plat": "Pastilla d’effiloché de bœuf, embeurrée de butternut", "prix": "11,50 €" },
+    { "jour": "Mercredi", "plat": "Tête de veau sauce tartare, légumes du bouillon et pommes de terre vapeur", "prix": "14,50 €" },
+    { "jour": "Jeudi",    "plat": "Couscous poulet et merguez", "prix": "14,50 €" },
+    { "jour": "Vendredi", "plat": "Tarte camembert et brocolis, crème persillée", "prix": "11,50 €" }
   ]
 }
