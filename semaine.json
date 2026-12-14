@@ -5,6 +5,6 @@
     { "jour": "Mardi",    "plat": "Pastilla d’effiloché de bœuf, embeurrée de butternut", "prix": "11,50 €" },
     { "jour": "Mercredi", "plat": "Tête de veau sauce tartare, légumes du bouillon et pommes de terre vapeur", "prix": "14,50 €" },
     { "jour": "Jeudi",    "plat": "Couscous poulet et merguez", "prix": "14,50 €" },
-    { "jour": "Vendredi", "plat": "Tarte camembert et brocolis, crème persillée", "prix": "11,50 €" }
+    { "jour": "Vendredi", "plat": "Menu de fête midi et soir, sur réservation (remplace le plat du jour)", "prix": "dès 19 €" }
   ]
 }
