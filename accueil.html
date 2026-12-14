@@ -973,7 +973,14 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .barre .cadeau::after { content: ""; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: #E5483B; box-shadow: 0 0 0 2px #F6F1E8; animation: point-cadeau 1.6s ease-in-out infinite; }
   @keyframes point-cadeau { 50% { opacity: 0.3 } }
   .bandeau { cursor: pointer; }
-  @media (min-width: 901px) { .photo-ouverture { margin-top: 64px; } }
+  /* La carte et les soirées se suivent : pas de découpe en biais entre les deux */
+  #soirees > .lame { display: none; }
+  #soirees { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--biais)), 0 100%) !important; margin-top: calc(-1 * var(--biais)) !important; }
+  /* Accueil sans photo : tout est centré sous la lampe */
+  .ouverture .cadre { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .texte-ouverture { text-align: center; }
+  .texte-ouverture .actions { justify-content: center; }
+  @media (min-width: 901px) { .ouverture .lampe, .ouverture .lueur-mur { left: 50%; } .ouverture .lampe { margin-left: -260px; } }
   #bon-cadeau { width: min(560px, 100%); max-height: min(92vh, 900px); margin: auto; padding: 0; border: 0; border-radius: 26px; background: var(--nuit); color: var(--texte-nuit); box-shadow: 0 0 0 1px rgba(247, 179, 47, 0.3), 0 40px 120px -20px rgba(0, 0, 0, 0.9); overscroll-behavior: contain; }
   #bon-cadeau::backdrop { background: rgba(10, 9, 8, 0.72); backdrop-filter: blur(6px); }
   #bon-cadeau[open] { animation: bonOuvre 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
@@ -1597,20 +1604,6 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
       </div>
 
       <a class="etat etat-ouverture" id="etat" href="#infos" title="Voir les horaires"><i></i><span>Ouvert ce midi</span><b class="fleche" aria-hidden="true">→</b></a>
-      <div class="photo-ouverture">
-        <div class="tirage"><img src="img/plat-accueil.jpg" alt="Un plat du jour du Double B : viande en sauce, carottes fanes et persil frais" width="724" height="1086"></div>
-        <svg class="tampon" viewBox="0 0 132 132" aria-hidden="true">
-          <circle cx="66" cy="66" r="64" fill="#F7B32F"/>
-          <path id="cercle-texte" d="M66 66 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0" fill="none"/>
-          <text><textPath href="#cercle-texte" textLength="293" lengthAdjust="spacing">Fait maison · Cuisiné sur place · </textPath></text>
-        </svg>
-        <div class="tampon-centre" aria-hidden="true"><svg viewBox="0 0 64 64">
-          <g><path class="vapeur" d="M19 22 c-3 -4 3 -6 0 -10"/><path class="vapeur" d="M26 22 c-3 -4 3 -6 0 -10"/><path class="vapeur" d="M33 22 c-3 -4 3 -6 0 -10"/></g>
-          <path d="M5 29 H47 Q47 45 26 45 Q5 45 5 29 Z" fill="#1C1C1C"/>
-          <rect x="45" y="30" width="17" height="5.5" rx="2.75" fill="#1C1C1C" transform="rotate(-14 45 32)"/>
-          <path d="M9 31 H43" stroke="#F7B32F" stroke-width="2" stroke-linecap="round"/>
-        </svg></div>
-      </div>
     </div>
   </section>
 
@@ -1996,31 +1989,6 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     </div>
   </section>
 
-
-  <section class="sombre grain plats-du-jour" id="plats">
-    <div class="cadre">
-      <div class="entete revele">
-        <div class="gauche">
-          <span class="surtitre">Du lundi au vendredi · midi</span>
-          <h2>Nos plats du jour</h2>
-        </div>
-        <p>Une recette différente chaque jour, cuisinée sur place avec des produits frais. Voici quelques-unes de nos assiettes.</p>
-      </div>
-      <div class="mosaique" id="mosaique" aria-label="Photos de nos plats du jour">
-        <ul class="mosaique-photos">
-        <li><img src="img/plat-accueil.jpg" alt="Viande en sauce, carottes fanes et persil frais" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_2.jpg" alt="Assiette de nouilles et légumes" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_7.jpg" alt="Galettes croustillantes, pousses et coulis de tomate" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_1.jpg" alt="Petit potiron farci et purée" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_6.jpg" alt="Assiette avec un œuf au plat" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_8.jpg" alt="Pâtes farcies, petits pois, fromage frais et parmesan" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_5.jpg" alt="Plat mijoté en sauce" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_4.jpg" alt="Assiette de rouleaux et crudités" loading="lazy" width="900" height="1200"></li>
-        <li><img src="img/plat_3.jpg" alt="Viande en sauce et légumes" loading="lazy" width="900" height="1200"></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <!-- soirees:debut -->
 <style>
