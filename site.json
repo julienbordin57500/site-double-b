@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-30",
+  "maj": "2026-12-15",
   "note": "Lu par la page d'accueil du site (sans WordPress). Tenu par l'agent « Site internet » du Passe.",
   "annonce": [
     {
@@ -13,6 +13,12 @@
       "lien": "#noel",
       "du": "2026-12-16",
       "au": "2026-12-18"
+    },
+    {
+      "texte": "Menu de fête du vendredi 18 décembre, midi et soir : réservez avant le mercredi 16 décembre →",
+      "lien": "tel:0613100503",
+      "du": "2026-12-14",
+      "au": "2026-12-16"
     }
   ],
   "burger": {
