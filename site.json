@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-15",
+  "maj": "2026-12-19",
   "note": "Lu par la page d'accueil du site (sans WordPress). Tenu par l'agent « Site internet » du Passe.",
   "annonce": [
     {
@@ -60,5 +60,5 @@
   },
   "fermetures": [],
   "conges": [],
-  "avis_connus": 199
+  "avis_connus": 202
 }
