@@ -1,10 +1,10 @@
 {
-  "semaine": "Du 14 au 18 décembre 2026",
+  "semaine": "Du 21 au 25 décembre 2026",
   "jours": [
-    { "jour": "Lundi",    "plat": "Diots de Savoie, gratin de pommes de terre à la crème, salade de saison", "prix": "11,50 €" },
-    { "jour": "Mardi",    "plat": "Pastilla d’effiloché de bœuf, embeurrée de butternut", "prix": "11,50 €" },
-    { "jour": "Mercredi", "plat": "Tête de veau sauce tartare, légumes du bouillon et pommes de terre vapeur", "prix": "14,50 €" },
-    { "jour": "Jeudi",    "plat": "Couscous poulet et merguez", "prix": "14,50 €" },
-    { "jour": "Vendredi", "plat": "Menu de fête midi et soir, sur réservation (remplace le plat du jour)", "prix": "dès 19 €" }
+    { "jour":  "Lundi", "plat":  "Poulet à la coréenne, riz cantonais", "prix":  "11,50 €" },
+    { "jour":  "Mardi", "plat":  "Tartiflette, salade de saison", "prix":  "11,50 €" },
+    { "jour":  "Mercredi", "plat":  "Estouffade de marcassin au cacao, spätzle du chef à la truffe", "prix":  "14,50 €" },
+    { "jour":  "Jeudi", "plat":  "Veille de Noël (24 décembre) : le restaurant est fermé", "ferie":  true },
+    { "jour":  "Vendredi", "plat":  "Noël (25 décembre) : le restaurant est fermé", "ferie":  true }
   ]
 }
