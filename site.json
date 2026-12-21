@@ -1,26 +1,7 @@
 {
-  "maj": "2026-12-19",
+  "maj": "2026-12-21",
   "note": "Lu par la page d'accueil du site (sans WordPress). Tenu par l'agent « Site internet » du Passe.",
-  "annonce": [
-    {
-      "texte": "Noël à emporter : réservez avant le 15 décembre →",
-      "lien": "#noel",
-      "du": "2026-11-28",
-      "au": "2026-12-15"
-    },
-    {
-      "texte": "Menu de Noël à emporter : commandes jusqu'au vendredi 18 décembre →",
-      "lien": "#noel",
-      "du": "2026-12-16",
-      "au": "2026-12-18"
-    },
-    {
-      "texte": "Menu de fête du vendredi 18 décembre, midi et soir : réservez avant le mercredi 16 décembre →",
-      "lien": "tel:0613100503",
-      "du": "2026-12-14",
-      "au": "2026-12-16"
-    }
-  ],
+  "annonce": [],
   "burger": {
     "depuis": "2026-12-01",
     "nom_mois": "Décembre",
