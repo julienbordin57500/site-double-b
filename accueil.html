@@ -528,7 +528,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@500..700&display=swap">
 <style>
   /* Mise en page : un mur sombre éclairé par une lampe (soirée, néon) qui alterne avec des feuilles crème coupées en biais (bistrot, fait maison).
      Couleurs du logo : encre #1C1C1C et jaune #F7B32F. */
@@ -1555,6 +1555,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   <div class="mt-in">
     <div class="mt-haut"><svg class="macaron m-menu" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#F7B32F"/><circle cx="100" cy="100" r="88" fill="none" stroke="#1C1C1C" stroke-width="2.4" stroke-dasharray="0.1 7.2" stroke-linecap="round"/><path id="mh3" d="M 34 104 A 66 66 0 0 1 166 104" fill="none"/><text font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="23" fill="#1C1C1C"><textPath xlink:href="#mh3" href="#mh3" startOffset="50%" text-anchor="middle">Fait avec amour ♥</textPath></text><text x="100" y="160" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" fill="#1C1C1C">★ ★ ★</text><svg x="48" y="84" width="104" height="43" viewBox="205 578 1660 682"><use href="#logo-sym" x="205" y="578" width="1660" height="682"/></svg></svg><button type="button" class="mt-fermer" aria-label="Fermer le menu">×</button></div>
     <nav class="mt-liens" aria-label="Menu principal">
+      <a href="#jeu" class="jeu-lien" style="--i:0"><small>Jeu</small>Un plat à gagner</a>
       <a href="#mois" style="--i:0"><small>01</small>Burger du mois</a>
       <a href="#semaine" style="--i:1"><small>02</small>La semaine</a>
       <a href="#carte" style="--i:2"><small>03</small>La carte</a>
@@ -1608,6 +1609,44 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
       <a class="etat etat-ouverture" id="etat" href="#infos" title="Voir les horaires"><i></i><span>Ouvert ce midi</span><b class="fleche" aria-hidden="true">→</b></a>
     </div>
   </section>
+
+<section class="bm" id="jeu" data-debut="2027-01-01T10:00:00+01:00" data-fin="2027-01-18T00:00:00+01:00" data-retrait="2027-01-19T00:00:00+01:00">
+  <div class="bm-cadre">
+    <div class="bm-tete"><h2>Un plat d’hiver <em>à gagner</em></h2><p id="bm-tete-p">Il arrive lundi 18 janvier. Trouvez ses 5 ingrédients : une bonne réponse, tirée au sort, et il est offert.</p></div>
+    <form id="bm-form" novalidate>
+      <div class="bm-volets" id="bm-volets"></div>
+      <div class="bm-colonne"><div class="bm-tringle" aria-hidden="true"></div>
+      <div class="bm-pend" id="bm-pend"><i class="bm-pince" aria-hidden="true"></i><div class="bm-bon">
+        <div class="bm-logo"><svg class="logo" viewBox="205 578 1660 682" role="img" aria-label="Double B"><use href="#logo-sym" x="205" y="578" width="1660" height="682"/></svg></div>
+        <p class="bm-titre-bon"><span>Bon pour</span><b>1 plat mystère</b></p>
+        <ol class="bm-liste" id="bm-liste"></ol>
+        <div class="bm-saisie">
+          <label><span>Au nom de</span><input id="bm-prenom" type="text" maxlength="40" autocomplete="given-name" enterkeyhint="next" placeholder="Votre prénom"></label>
+          <label><span>Mobile</span><input id="bm-tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="06 …"></label>
+          <p class="bm-petit">On vous écrit par message si vous gagnez. Vous avez ensuite 24 heures pour répondre.</p>
+          <label class="bm-ok"><input id="bm-accord" type="checkbox"><span>J’ai 18 ans ou plus et j’accepte le règlement.</span></label>
+          <div class="bm-vide" aria-hidden="true"><label>Laissez ce champ vide<input id="bm-site" name="bm-site-web" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <p class="bm-err" id="bm-err" role="alert"></p>
+          <button class="bm-go" id="bm-go" type="submit">Envoyer en cuisine</button>
+          <p class="bm-petit bm-centre">Une seule réponse par personne.</p>
+        </div>
+        <div class="bm-merci" id="bm-merci" tabindex="-1" hidden><p>La réponse arrive <b>lundi 18 janvier</b>. Si le tirage tombe sur vous, vous recevrez un message ce jour-là.</p></div>
+        <span class="bm-tampon" id="bm-tampon" aria-hidden="true" hidden>C’est noté</span>
+      </div></div></div>
+    </form>
+    <details class="bm-regles"><summary>Le règlement du jeu</summary>
+      <p><b>Qui organise.</b> SAS Double B (SIREN 915 267 595), Restaurant Double B, 59 avenue Foch, 57730 Folschviller. Jeu gratuit, sans obligation d’achat.</p>
+      <p><b>Qui peut jouer.</b> Toute personne de 18 ans ou plus, une seule fois, avec un seul numéro de mobile. Les réponses envoyées par un robot ou avec plusieurs numéros sont annulées. L’équipe du restaurant ne participe pas.</p>
+      <p><b>Comment.</b> Donnez vos réponses sur cette page avant le dimanche 17 janvier 2027 à 23 h 59. Il faut les 5 ingrédients, dans n’importe quel ordre. Les fautes d’orthographe ne comptent pas.</p>
+      <p><b>Le tirage.</b> Lundi 18 janvier 2027, un gagnant est tiré au sort parmi ceux qui ont trouvé les 5 ingrédients. Si personne ne les a tous, le tirage se fait parmi ceux qui en ont trouvé le plus.</p>
+      <p><b>Si vous gagnez.</b> On vous prévient par message, ou par téléphone, au numéro donné. Vous avez 24 heures pour répondre. Passé ce délai, un autre gagnant est tiré au sort.</p>
+      <p><b>Le lot.</b> Une portion du plat mystère, hors boisson, sur place ou à emporter jusqu’au vendredi 29 janvier 2027. Il ne s’échange pas contre de l’argent.</p>
+      <p><b>Vos données.</b> Prénom, téléphone et réponses servent seulement à ce jeu : ni publicité, ni revente. Contre la triche, on garde aussi un petit code tiré de votre connexion ; il ne permet pas de vous retrouver. Elles sont hébergées à Paris (Supabase) et effacées au plus tard le 28 février 2027. Pour les voir, les corriger ou les faire effacer : doubleb57500@outlook.fr ou 06 13 10 05 03. En cas de désaccord, vous pouvez vous adresser à la CNIL.</p>
+      <p>Ce jeu n’est ni organisé ni parrainé par Facebook, Instagram ou Meta.</p>
+    </details>
+  </div>
+</section>
+
 
   <section class="sombre mois grain" id="mois" style="--neon-mois: #FF6FA8; --neon-mois-clair: #FFE6EF; --brun-mois: #B8662E">
     <div class="cadre">
@@ -3017,6 +3056,15 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   </div>
 </dialog>
 
+<!-- Invitation à jouer : le bon sort de l'imprimante (la barre du bas), une fois par jour, seulement en haut de page -->
+<aside class="ja" id="ja" aria-label="Jeu en cours" hidden>
+  <div class="ja-bon">
+    <a href="#jeu" id="ja-va"><span class="ja-t">Un plat d’hiver <em>à gagner</em></span></a>
+    <a class="ja-go" href="#jeu" tabindex="-1" aria-hidden="true">Je joue</a>
+    <button type="button" class="ja-x" id="ja-x" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</aside>
+
 <nav class="actions-mobile" aria-label="Actions rapides">
   <a href="tel:+33613100503" class="plein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Appeler</a>
   <a href="#carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>La carte</a>
@@ -3518,6 +3566,194 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 </script>
 
 <!-- Statistiques de visites : GoatCounter (sans cookies), tableau sur https://doubleb57730.goatcounter.com -->
+<style>
+  .bm { position: relative; overflow: hidden; background: #FFE9B8 url("https://www.doubleb-folschviller.fr/wp-content/uploads/2026/12/jeu-laine-fond.png") 50% 0/24px 20px; color: #1C1C1C; padding: 172px 0 250px; }
+  .bm::before, .bm::after { content: ""; position: absolute; left: 0; right: 0; } .bm::before { top: 0; height: 140px; background: url("https://www.doubleb-folschviller.fr/wp-content/uploads/2026/12/jeu-laine-haut.jpg") 50% 0/540px 140px repeat-x; } .bm::after { bottom: 0; height: 220px; background: url("https://www.doubleb-folschviller.fr/wp-content/uploads/2026/12/jeu-laine-bas.jpg") 50% 0/540px 220px repeat-x; }
+  .bm-cadre { position: relative; width: min(100% - 32px, 480px); margin: 0 auto; }
+  .bm-tete { text-align: center; margin-bottom: 28px; }
+  .bm h2 { font: 700 clamp(60px, 18vw, 84px)/0.9 var(--f-titre); font-stretch: 75%; letter-spacing: -0.02em; margin: 0 0 18px; }
+  .bm h2 em { font-style: normal; display: inline-block; position: relative; isolation: isolate; padding: 0 10px; } .bm h2 em::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 46%; height: 44%; background: #F7B32F; }
+  .bm p { font: 500 17px/1.5 var(--f-texte); margin: 0; text-wrap: pretty; }
+  .bm-volets { display: grid; gap: 16px; perspective: 900px; margin-bottom: 52px; }
+  .bv { position: relative; height: 112px; transform-style: preserve-3d; }
+  .bv-face { position: absolute; inset: 0; box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; }
+  .bv-ferme { width: 100%; border: 0; padding: 0 20px; gap: 16px; background: #3A2517; color: #FFF6E6; box-shadow: 0 8px 0 #8A5A10, 0 18px 18px -4px rgba(94, 54, 6, 0.45); font: 700 40px/1 var(--f-titre); font-stretch: 75%; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 0.14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.14s cubic-bezier(0.23, 1, 0.32, 1); }
+  .bv-ferme b { color: #F7B32F; font-size: 92px; font-weight: 700; line-height: 1; min-width: 50px; text-align: center; }
+  .bv-ferme svg { margin-left: auto; width: 30px; height: 30px; }
+  .bv-ferme:active { transform: translateY(5px); box-shadow: 0 3px 0 #8A5A10, 0 8px 10px -4px rgba(94, 54, 6, 0.45); }
+  .bv-ouvert { visibility: hidden; flex-direction: column; align-items: stretch !important; justify-content: center; gap: 6px; padding: 8px 16px 10px; background: #F7B32F; color: #1C1C1C; box-shadow: 0 8px 0 #B87A12, 0 18px 18px -4px rgba(94, 54, 6, 0.45); }
+  .bv-ouvert span { font: 700 clamp(18px, 5.9vw, 25px)/1.1 var(--f-titre); font-stretch: 75%; white-space: nowrap; }
+  .bv-ouvert span i { font-style: normal; margin-right: 10px; }
+  .bv-ouvert input { width: 100%; height: 46px; border: 0; border-bottom: 3px dotted #1C1C1C; border-radius: 0; background: none; padding: 0 2px; font: 700 30px/1 Caveat, cursive; color: #1C1C1C; -webkit-appearance: none; appearance: none; outline: none; }
+  .bv-ouvert input:focus { border-bottom-style: solid; }
+  .bv-ouvert input::placeholder { font: 400 16px var(--f-texte); color: #5A3F0E; opacity: 1; }
+  .bv.ouvert .bv-ferme { visibility: hidden; } .bv.ouvert .bv-ouvert { visibility: visible; }
+  .bv.tourne .bv-face { opacity: 0; }
+  .bv-bloc { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+  .bv-bloc > div { position: absolute; left: 0; right: 0; box-sizing: border-box; display: flex; align-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .bv-bloc .f, .bv-bloc .r { top: 0; bottom: 0; background: #3A2517; color: #F7B32F; padding: 0 20px; font: 700 92px/1 var(--f-titre); font-stretch: 75%; }
+  .bv-bloc .f { transform: translateZ(22px); } .bv-bloc .r { background: #F7B32F; padding: 0 16px; font-size: 25px; transform: rotateX(180deg) translateZ(22px); }
+  .bv-bloc .h, .bv-bloc .b { top: 50%; height: 44px; margin-top: -22px; background: #B87A12; } .bv-bloc .h { transform: rotateX(90deg) translateZ(var(--demi, 56px)); } .bv-bloc .b { transform: rotateX(-90deg) translateZ(var(--demi, 56px)); }
+  .bm-saisie .bm-vide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bm-tringle { position: relative; height: 14px; margin-inline: -60px; }
+  .bm-tringle::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none' fill='none'%3E%3Cg vector-effect='non-scaling-stroke'%3E%3Cpath d='M0 5Q50 37 100 5' stroke='%233A2517' stroke-width='8' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 5Q50 37 100 5' stroke='%23B9803A' stroke-width='2' stroke-dasharray='6 6' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+  .bm-pend { position: relative; margin-top: 16px; transform-origin: 50% -22px; filter: drop-shadow(0 22px 18px rgba(94, 54, 6, 0.4)); }
+  .bm-pince { position: absolute; z-index: 2; top: -40px; left: 50%; width: 32px; height: 70px; margin-left: -16px; border-radius: 6px 6px 4px 4px; background: linear-gradient(#3A2517, #3A2517) 50% 100%/3px 38px no-repeat, linear-gradient(#3A2517, #3A2517) 0 24px/100% 7px no-repeat, #F7B32F; box-shadow: inset -5px 0 0 #D8921A, 0 4px 6px rgba(94, 54, 6, 0.35); }
+  .bm-bon { position: relative; background: #FFF1D6; color: #1C1C1C; padding: 46px 22px 40px; --d: 14px;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/var(--d) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/var(--d) 100%; }
+  .bm-logo { width: 132px; margin: 0 auto 18px; } .bm-logo svg, .bm-logo img { display: block; width: 100%; height: auto; }
+  .bm-titre-bon { text-align: center; padding-bottom: 18px !important; border-bottom: 2px dashed #A89468; }
+  .bm-titre-bon span { display: block; font: 500 16px/1.3 var(--f-texte); } .bm-titre-bon b { font: 700 44px/1 var(--f-titre); font-stretch: 75%; }
+  .bm-liste { list-style: none; margin: 0; padding: 10px 0 14px; border-bottom: 2px dashed #A89468; }
+  .bm-liste button { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; border: 0; background: none; color: #1C1C1C; padding: 6px 0 0; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .bm-liste i { font: 700 24px/1 var(--f-titre); font-stretch: 75%; width: 16px; }
+  .bm-liste b { flex: 1; min-width: 0; font: 700 29px/1.15 Caveat, cursive; min-height: 34px; border-bottom: 2px dotted #A89468; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bm-saisie { padding-top: 18px; }
+  .bm-saisie > label:not(.bm-ok) { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .bm-saisie > label > span { font: 600 16px/1.4 var(--f-texte); } .bm-saisie > label:not(.bm-ok) > span { width: 86px; }
+  .bm-saisie > label:not(.bm-ok) input { flex: 1; min-width: 0; height: 44px; border: 0; border-bottom: 2px dotted #1C1C1C; border-radius: 0; background: none; font: 700 28px/1 Caveat, cursive; color: #1C1C1C; padding: 0 2px; outline: none; -webkit-appearance: none; appearance: none; }
+  .bm-saisie > label:not(.bm-ok) input:focus { border-bottom: 2px solid #9A6704; }
+  .bm-saisie input::placeholder { color: #857552; opacity: 1; font: 400 16px var(--f-texte); }
+  .bm .bm-petit { font-size: 15px; line-height: 1.45; } .bm-centre { text-align: center; margin-top: 16px !important; }
+  .bm-ok { display: flex; gap: 12px; align-items: center; min-height: 44px; margin: 12px 0 14px; } .bm-ok span { font-weight: 400 !important; }
+  .bm-ok input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: #1C1C1C; }
+  .bm .bm-err { color: #A3211B; font-weight: 600; font-size: 16px; } .bm-err:not(:empty) { margin-bottom: 14px !important; }
+  .bm-go { width: 100%; min-height: 60px; border: 0; border-radius: 8px; background: #F7B32F; color: #1C1C1C; box-shadow: 0 6px 0 #B87A12; font: 700 21px var(--f-titre); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 0.14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.14s cubic-bezier(0.23, 1, 0.32, 1); }
+  .bm-go:active { transform: translateY(4px); box-shadow: 0 2px 0 #B87A12; }
+  .bm-merci { padding-top: 116px; outline: none; }
+  .bm-tampon { position: absolute; left: 50%; bottom: 158px; width: 250px; margin-left: -125px; box-sizing: border-box; padding: 8px 0 12px; text-align: center; font: 700 50px/1 var(--f-titre); font-stretch: 75%; color: #3A2517; border: 5px solid #3A2517; border-radius: 12px; transform: rotate(-10deg); }
+  .bm-regles { margin-top: 40px; background: #FFF1D6; padding: 0 16px; border-top: 2px solid #1C1C1C; } .bm-regles summary { font: 600 16px var(--f-texte); padding: 14px 0; cursor: pointer; } .bm-regles p { font-size: 15px; margin-bottom: 10px; font-weight: 400; }
+  .bm button:focus-visible, .bm summary:focus-visible, .bm-ok input:focus-visible { outline: 3px solid #1C1C1C; outline-offset: 3px; } .bm-bon button:focus-visible, .bm-ok input:focus-visible { outline-color: #9A6704; }
+  .bm [hidden] { display: none !important; }
+  /* ——— dans la vraie page ——— */
+  .bm { color-scheme: light; scroll-margin-top: -56px; } .bm *, .ja *, .jp * { box-sizing: border-box; } .bm[hidden] { display: none; }
+  .bm h2, .ja-t, .jp h2 { text-shadow: none; color: #1C1C1C; }
+  .bm-colonne { position: relative; }
+  .bm.clos .bm-volets, .bm.clos .bm-saisie, .bm.clos .bm-liste { display: none; } .bm.clos .bm-merci { padding-top: 26px; }
+  @media (min-width: 900px) {
+    .bm { padding: 210px 0 300px; scroll-margin-top: 0; } .bm-cadre { width: min(100% - 80px, 1080px); }
+    .bm-tete { max-width: 760px; margin: 0 auto 56px; } .bm h2 { font-size: 148px; margin-bottom: 22px; } .bm-tete p { font-size: 19px; }
+    .bm form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; align-items: start; } .bm-volets { gap: 22px; margin: 0; } .bv { height: 144px; --demi: 72px; } .bv-ferme { padding: 0 28px; gap: 24px; font-size: 52px; } .bv-ferme b, .bv-bloc .f { font-size: 112px; } .bv-bloc .f { padding: 0 28px; } .bv-ouvert { padding: 12px 24px 16px; gap: 12px; } .bv-ouvert span { font-size: 34px; } .bv-ouvert input { font-size: 36px; height: 52px; } .bv-ferme:hover { background: #4A3020; }
+    .bm-tringle { margin-inline: -36px; } .bm.clos form { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  }
+  /* ——— le bon qui sort de l'imprimante ——— */
+  .ja { position: fixed; z-index: 59; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; padding: 26px 12px 0; } .ja[hidden] { display: none; }
+  .ja-bon { position: relative; pointer-events: auto; max-width: 420px; margin: 0 auto; background: #FFF1D6; color: #1C1C1C; padding: 12px 48px 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; filter: drop-shadow(0 -8px 16px rgba(0, 0, 0, 0.45)); }
+  .ja-bon::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 7px; margin-bottom: -1px; background: conic-gradient(from 135deg at top, #0000, #FFF1D6 1deg 89deg, #0000 90deg) 50% 0/14px 100%; }
+  .ja a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+  .ja-t { display: block; font: 700 34px/0.96 var(--f-titre); font-stretch: 75%; letter-spacing: -0.015em; } .ja-t em, .jp h2 em { font-style: normal; display: inline-block; position: relative; isolation: isolate; padding: 0 6px; margin-left: -6px; } .ja-t em::before, .jp h2 em::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 46%; height: 44%; background: #F7B32F; }
+  .ja-go { display: grid; place-items: center; min-width: 104px; height: 52px; border-radius: 6px; background: #3A2517; color: #F7B32F !important; box-shadow: 0 5px 0 #8A5A10; font: 700 28px/1 var(--f-titre); font-stretch: 75%; margin-bottom: 5px; transition: transform 0.14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.14s cubic-bezier(0.23, 1, 0.32, 1); } .ja-go:active, .ja-bon a:first-child:active + .ja-go { transform: translateY(4px); box-shadow: 0 1px 0 #8A5A10; }
+  .ja-x { position: absolute; z-index: 2; right: 2px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: #1C1C1C; display: grid; place-items: center; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; } .ja-x svg { width: 20px; height: 20px; }
+  .ja a:focus-visible, .ja-x:focus-visible, .jp a:focus-visible, .jp button:focus-visible { outline: 3px solid #9A6704; outline-offset: 2px; }
+  body.lecture-carte .ja, body.devis-visible .ja { visibility: hidden; }
+  @media (max-width: 700px) { .ja { bottom: calc(var(--barre-bas, 76px)); } }
+  @media (min-width: 701px) { .ja { left: auto; right: 24px; width: 444px; } }
+  /* ——— le grand pop-up (variante) ——— */
+  .jp { border: 0; padding: 0; background: none; width: min(380px, calc(100% - 32px)); max-width: none; margin: auto; overflow: visible; color-scheme: light; } .jp::backdrop { background: rgba(12, 11, 11, 0.78); }
+  .jp-bon { position: relative; background: #FFF1D6; color: #1C1C1C; text-align: center; padding: 40px 24px 40px; --d: 14px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100%/var(--d) 100% repeat-x; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100%/var(--d) 100% repeat-x; }
+  .jp-logo { width: 128px; margin: 0 auto 20px; } .jp-logo svg, .jp-logo img { display: block; width: 100%; height: auto; } .jp h2 { font: 700 72px/0.9 var(--f-titre); font-stretch: 75%; letter-spacing: -0.02em; margin: 0 0 18px; } .jp p { font: 500 18px/1.45 var(--f-texte); margin: 0 0 24px; text-wrap: balance; }
+  .jp-go { display: grid; place-items: center; height: 68px; border-radius: 6px; background: #3A2517; color: #F7B32F; text-decoration: none; box-shadow: 0 6px 0 #8A5A10; font: 700 40px/1 var(--f-titre); font-stretch: 75%; } .jp-go:active { transform: translateY(4px); box-shadow: 0 2px 0 #8A5A10; }
+  .jp-non { margin-top: 18px; min-height: 44px; border: 0; background: none; color: #5A3F0E; font: 600 16px var(--f-texte); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .mt-liens .jeu-lien small { letter-spacing: 0; }
+</style>
+<script>
+/* Envoi des réponses : une fonction de la base vérifie tout (dates, doublons, robots) et ne dit jamais si c'est juste. La clé ci-dessous est la clé publique. */
+(function () {
+  var arrivee = Date.now(), dits = { deja: 'Ce numéro a déjà joué.', fini: 'Le jeu est terminé.', pas_encore: 'Le jeu n’a pas encore commencé.', trop: 'Trop d’envois d’un coup. Réessayez dans une heure.', tel: 'Il faut un numéro de mobile valable.', prenom: 'Écrivez votre prénom.', accord: 'Cochez la case du règlement pour jouer.', reponses: 'Il faut au moins une réponse pour jouer.', robot: 'Attendez quelques secondes et réessayez.' };
+  window.BM_ENVOI = function (d) {
+    var stop = window.AbortController ? new AbortController() : null, m = stop && setTimeout(function () { stop.abort(); }, 15000);
+    return fetch('https://kokjumjhpasxxxrpspng.supabase.co/rest/v1/rpc/jeu_jouer', { method: 'POST', signal: stop ? stop.signal : undefined, headers: { apikey: 'sb_publishable_HIJXH1eJ_CP-A4G3AecDKg_NbBUD0m2', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_prenom: d.prenom, p_tel: d.tel, p_reponses: d.reponses, p_accord: true, p_piege: d.piege || '', p_secondes: Math.min(86400, Math.round((Date.now() - arrivee) / 1000)) }) })
+      .then(function (r) { if (!r.ok) throw {}; return r.json(); })
+      .then(function (x) { clearTimeout(m); if (!x || !x.ok) throw { dit: dits[x && x.code] }; if (window.compterStat) window.compterStat('jeu-envoye', 'Réponses du jeu envoyées'); });
+  };
+})();
+
+var BM_ENIGMES = ['Fondue, mais pas savoyarde', 'On la dit belge', 'Des petits dés qui grésillent', 'Fait pleurer en cuisine', 'Petit, vert, cueilli trop tôt'];
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, form = $('bm-form'); if (!form) return;
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches, fini = false, prevenu = false;
+  $('bm-volets').innerHTML = BM_ENIGMES.map(function (t, i) {
+    return '<div class="bv"><button class="bv-face bv-ferme" type="button" aria-label="Ouvrir l’énigme ' + (i + 1) + '"><b>' + (i + 1) + '</b>Énigme<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11A8 8 0 1 0 18 17M20 4v7h-7"/></svg></button>' +
+      '<label class="bv-face bv-ouvert"><span><i>' + (i + 1) + '</i>' + t + '</span><input type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Votre réponse"></label></div>';
+  }).join('');
+  $('bm-liste').innerHTML = BM_ENIGMES.map(function (t, i) { return '<li><button type="button" aria-label="Réponse ' + (i + 1) + '"><i>' + (i + 1) + '</i><b></b></button></li>'; }).join('');
+  var volets = [].slice.call(document.querySelectorAll('.bv')), champs = volets.map(function (v) { return v.querySelector('input'); }), lignes = [].slice.call(document.querySelectorAll('#bm-liste b'));
+  function ouvrir(i, ecrire) {
+    var v = volets[i]; if (!v) return;
+    if (!v.classList.contains('ouvert')) {
+      v.classList.add('ouvert');
+      if (!calme && v.animate) {
+        var b = document.createElement('div'); b.className = 'bv-bloc'; b.innerHTML = '<div class="f">' + (i + 1) + '</div><div class="r"></div><div class="h"></div><div class="b"></div>';
+        v.appendChild(b); v.classList.add('tourne');
+        b.animate([{ transform: 'translateZ(-22px) rotateX(0deg)' }, { transform: 'translateZ(60px) rotateX(100deg)', offset: 0.5 }, { transform: 'translateZ(-22px) rotateX(180deg)' }], { duration: 560, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' }).onfinish = function () { v.classList.remove('tourne'); b.remove(); };
+      }
+    }
+    if (ecrire) champs[i].focus({ preventScroll: !calme && i === 0 });
+  }
+  volets.forEach(function (v, i) {
+    v.querySelector('.bv-ferme').onclick = function () { ouvrir(i, true); };
+    champs[i].oninput = function () { lignes[i].textContent = this.value; prevenu = false; $('bm-err').textContent = ''; $('bm-go').textContent = 'Envoyer en cuisine'; };
+    champs[i].onkeydown = function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (i < 4) ouvrir(i + 1, true); else $('bm-prenom').focus(); };
+    lignes[i].parentNode.onclick = function () { if (!fini) ouvrir(i, true); };
+  });
+  $('bm-prenom').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); $('bm-tel').focus(); } };
+  // La première énigme se retourne seule quand on arrive dessus : on comprend le jeu. Le bon se balance une fois.
+  if ('IntersectionObserver' in window) {
+    var vu = new IntersectionObserver(function (l) { l.forEach(function (x) {
+      if (!x.isIntersecting) return; vu.unobserve(x.target);
+      if (x.target === volets[0]) setTimeout(function () { ouvrir(0); }, 500);
+      else balance(3);
+    }); }, { threshold: 0.6 });
+    vu.observe(volets[0]); vu.observe(document.querySelector('.bm-titre-bon'));
+  } else ouvrir(0);
+  function noter(r) { r.forEach(function (x, i) { lignes[i].textContent = x; }); fini = true; window.JEU_FAIT = true; form.querySelector('.bm-saisie').hidden = true; $('bm-merci').hidden = false; $('bm-tampon').hidden = false; champs.forEach(function (c) { c.readOnly = true; }); }
+  var deja = null; try { deja = JSON.parse(localStorage.getItem('doubleb-jeu')); } catch (e) {}
+  if (deja && deja.length === 5) { noter(deja); volets.forEach(function (v, i) { champs[i].value = deja[i]; v.classList.add('ouvert'); }); }
+  function balance(a) { if (!calme && $('bm-pend').animate) $('bm-pend').animate([0, a, -a * 0.6, a * 0.33, -a * 0.15, 0].map(function (d) { return { transform: 'rotate(' + d + 'deg)', easing: 'ease-in-out' }; }), { duration: 1700 }); }
+  function tel(v) { var s = v.replace(/[^\d+]/g, '').replace(/^00/, '+').replace(/^(\+33|33(?=0?[67]\d{8}$))0?/, '0'); if (/^[67]\d{8}$/.test(s)) s = '0' + s; return /^0[67]\d{8}$/.test(s) || /^\+[1-9]\d{7,14}$/.test(s) ? s : ''; }
+  function erreur(t, champ) { $('bm-err').textContent = t; if (champ) champ.focus(); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (fini) return; erreur('');
+    var r = champs.map(function (c) { return c.value.trim(); }), vides = r.filter(function (x) { return x.length < 2; }).length;
+    var d = { reponses: r, prenom: $('bm-prenom').value.trim(), tel: tel($('bm-tel').value), piege: $('bm-site').value }, b = $('bm-go');
+    if (vides === 5) { ouvrir(0, true); return erreur('Il faut au moins une réponse pour jouer.'); }
+    if (d.prenom.length < 2) return erreur('Écrivez votre prénom.', $('bm-prenom'));
+    if (!d.tel) return erreur(/^0[1-589]\d{8}$/.test($('bm-tel').value.replace(/\D/g, '')) ? 'Il faut un numéro de mobile, en 06 ou 07.' : 'Ce numéro n’a pas l’air complet.', $('bm-tel'));
+    if (!$('bm-accord').checked) return erreur('Cochez la case du règlement pour jouer.', $('bm-accord'));
+    if (vides && !prevenu) { prevenu = true; b.textContent = 'Envoyer quand même'; return erreur(vides > 1 ? 'Il vous manque ' + vides + ' ingrédients.' : 'Il vous manque un ingrédient.'); }
+    b.disabled = true; b.textContent = 'Envoi…';
+    window.BM_ENVOI(d).then(function () {
+      noter(r); try { localStorage.setItem('doubleb-jeu', JSON.stringify(r)); } catch (e) {}
+      $('bm-merci').focus({ preventScroll: true }); document.querySelector('.bm-titre-bon').scrollIntoView({ block: 'start', behavior: calme ? 'auto' : 'smooth' });
+      if (!calme && $('bm-tampon').animate) { $('bm-tampon').animate([{ opacity: 0, transform: 'rotate(-10deg) scale(1.9)' }, { opacity: 1, transform: 'rotate(-10deg) scale(0.95)', offset: 0.7 }, { opacity: 1, transform: 'rotate(-10deg) scale(1)' }], { duration: 320, delay: 350, fill: 'backwards', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); setTimeout(function () { balance(2); }, 560); }
+    }, function (x) { b.disabled = false; b.textContent = 'Envoyer en cuisine'; erreur(x && (x.dit || (x.deja && 'Ce numéro a déjà joué.')) || 'Ça n’a pas marché. Vérifiez votre connexion et réessayez.'); });
+  });
+})();
+/* Le jeu selon la date, puis l'invitation. Dates à l'heure de Folschviller. */
+(function () {
+  var sec = document.getElementById('jeu'); if (!sec) return;
+  var t = Date.now(), quand = function (n) { return Date.parse(sec.getAttribute(n)); }, $ = function (i) { return document.getElementById(i); }, lis = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, ecris = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var liens = [].slice.call(document.querySelectorAll('.jeu-lien')), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (location.hash === '#jeu-essai' && t < quand('data-debut')) { sec.hidden = false; addEventListener('load', function () { sec.scrollIntoView(); }); return; }      // coup d'œil avant l'ouverture : la base refuse encore les réponses
+  if (t < quand('data-debut') || t >= quand('data-retrait')) { sec.hidden = true; liens.forEach(function (a) { a.hidden = true; }); return; }
+  sec.hidden = false; var clos = t >= quand('data-fin');
+  if (clos) { sec.classList.add('clos'); $('bm-merci').hidden = false; $('bm-merci').innerHTML = '<p>Les réponses sont en cuisine. Un gagnant est tiré au sort <b>lundi 18 janvier</b>.</p>'; $('bm-tete-p').textContent = 'Merci à tous, le jeu est terminé.'; return; }
+  var ja = $('ja'), jour = new Date().toDateString(), anim = null; if (!ja || window.JEU_FAIT || location.hash.length > 1 || lis('doubleb-jeu-bon') === jour) return;
+  function sortir() {
+    if (!ja.hidden || scrollY > innerHeight * 0.6 || document.querySelector('dialog[open]')) return;
+    if (window.JEU_POPUP) { var jp = $('jp'); jp.showModal(); if (!calme) jp.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); ecris('doubleb-jeu-bon', jour); return; }
+    var barre = document.querySelector('.actions-mobile'); if (barre && barre.offsetHeight) ja.style.setProperty('--barre-bas', barre.offsetHeight + 'px');
+    ja.hidden = false; ecris('doubleb-jeu-bon', jour);
+    if (!calme) { var L = [[0, 104], [0.16, 76], [0.24, 76], [0.42, 48], [0.5, 48], [0.7, 20], [0.78, 20], [1, 0]]; anim = ja.firstElementChild.animate(L.map(function (l) { return { offset: l[0], transform: 'translateY(' + l[1] + '%)' }; }), { duration: 1150, easing: 'linear' }); }      // ligne par ligne, comme l'imprimante de la cuisine
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); rentrer(); } }, { rootMargin: '0px 0px -45% 0px' }).observe(sec);
+  }
+  function rentrer() { if (ja.hidden) return; if (calme) { ja.hidden = true; return; } ja.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(104%)' }], { duration: 220, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' }).onfinish = function () { ja.hidden = true; }; }
+  function aller(e) { e.preventDefault(); if ($('jp') && $('jp').open) $('jp').close(); rentrer(); sec.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); if (window.compterStat) window.compterStat('jeu-invitation', 'Clic sur Je joue'); }
+  [].forEach.call(document.querySelectorAll('#ja a, #jp-va'), function (a) { a.addEventListener('click', aller); }); $('ja-x').onclick = rentrer; if ($('jp')) { $('jp-x').onclick = $('jp-non').onclick = function () { $('jp').close(); }; $('jp').onclick = function (e) { if (e.target === this) this.close(); }; }
+  (function attendre() { if (document.body.classList.contains('intro-en-cours')) return setTimeout(attendre, 300); setTimeout(sortir, 1100); })();      // après l'intro, jamais pendant
+})();
+</script>
 <script data-goatcounter="https://doubleb57730.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
   /* Bon cadeau : la fenêtre s'ouvre depuis tous les liens #bon-cadeau (et depuis l'adresse doubleb-folschviller.fr/#bon-cadeau).
