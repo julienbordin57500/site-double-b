@@ -3735,9 +3735,11 @@ var BM_ENIGMES = ['Fondue, mais pas savoyarde', 'On la dit belge', 'Des petits d
   var sec = document.getElementById('jeu'); if (!sec) return;
   var t = Date.now(), quand = function (n) { return Date.parse(sec.getAttribute(n)); }, $ = function (i) { return document.getElementById(i); }, lis = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, ecris = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
   var liens = [].slice.call(document.querySelectorAll('.jeu-lien')), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (location.hash === '#jeu-essai' && t < quand('data-debut')) { sec.hidden = false; addEventListener('load', function () { sec.scrollIntoView(); }); return; }      // coup d'œil avant l'ouverture : la base refuse encore les réponses
+  // lien direct (story, publication) : on arrive sur le jeu, sans défilement, sauf si la personne a déjà bougé
+  function droit() { var bouge = false, va = function () { if (!bouge) sec.scrollIntoView({ behavior: 'instant' }); }; ['touchstart', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, function () { bouge = true; }, { once: true, passive: true }); }); va(); addEventListener('load', va); setTimeout(va, 900); }
+  if (location.hash === '#jeu-essai' && t < quand('data-debut')) { sec.hidden = false; droit(); return; }      // coup d'œil avant l'ouverture : la base refuse encore les réponses
   if (t < quand('data-debut') || t >= quand('data-retrait')) { sec.hidden = true; liens.forEach(function (a) { a.hidden = true; }); return; }
-  sec.hidden = false; var clos = t >= quand('data-fin');
+  sec.hidden = false; if (location.hash === '#jeu') droit(); var clos = t >= quand('data-fin');
   if (clos) { sec.classList.add('clos'); $('bm-merci').hidden = false; $('bm-merci').innerHTML = '<p>Les réponses sont en cuisine. Un gagnant est tiré au sort <b>lundi 18 janvier</b>.</p>'; $('bm-tete-p').textContent = 'Merci à tous, le jeu est terminé.'; return; }
   var ja = $('ja'), jour = new Date().toDateString(), anim = null; if (!ja || window.JEU_FAIT || location.hash.length > 1 || lis('doubleb-jeu-bon') === jour) return;
   function sortir() {
