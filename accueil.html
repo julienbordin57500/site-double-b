@@ -3675,6 +3675,21 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     .bm-tringle { margin-inline: -36px; } .bm.clos form { grid-template-columns: minmax(0, 440px); justify-content: center; }
   }
   /* ——— le bon qui sort de l'imprimante ——— */
+  .annonce-site { text-wrap: balance; }
+  /* ——— Bandeau des cookies habillé comme le reste du site (le texte et les boutons restent ceux de l'extension) ——— */
+  #cookie-notice { background: #1C1C1C !important; font-family: var(--f-texte); text-align: left; }
+  #cookie-notice .cookie-notice-container { max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: 14px 56px 14px 24px; display: flex; align-items: center; gap: 28px; color: #EDE6DA !important; text-align: left; }
+  #cookie-notice #cn-notice-text { flex: 1; margin: 0; font: 400 14px/1.45 var(--f-texte); color: #EDE6DA; }
+  #cookie-notice #cn-notice-buttons { flex: none; display: flex; align-items: center; gap: 18px; margin: 0; }
+  #cookie-notice #cn-accept-cookie { margin: 0; font: 700 15px/1 var(--f-texte); letter-spacing: 0; border: 0; cursor: pointer; min-height: 40px; padding: 0 28px; border-radius: 99px; background: #F7B32F !important; color: #1C1C1C !important; }
+  #cookie-notice #cn-more-info { margin: 0; font: 500 14px/1 var(--f-texte); letter-spacing: 0; border: 0; cursor: pointer; min-height: 40px; padding: 0; background: none !important; color: #EDE6DA !important; text-decoration: underline; text-decoration-color: #F7B32F; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  #cookie-notice #cn-accept-cookie:focus-visible, #cookie-notice #cn-more-info:focus-visible, #cookie-notice #cn-close-notice:focus-visible { outline: 3px solid #FFF1D6; outline-offset: 2px; }
+  #cookie-notice .cn-close-icon { right: 8px; top: 8px; margin: 0; width: 40px; height: 40px; opacity: 0.85; }
+  @media (max-width: 700px) {
+    #cookie-notice .cookie-notice-container { display: block; padding: 12px 18px calc(8px + env(safe-area-inset-bottom, 0px)); }
+    #cookie-notice #cn-notice-text { display: block; padding-right: 34px; font-size: 13px; }
+    #cookie-notice #cn-notice-buttons { margin-top: 6px; }
+  }
   .ja { position: fixed; z-index: 59; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; padding: 26px 12px 0; } .ja[hidden] { display: none; }
   .ja-bon { position: relative; pointer-events: auto; max-width: 420px; margin: 0 auto; background: #FFF1D6; color: #1C1C1C; padding: 12px 48px 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; filter: drop-shadow(0 -8px 16px rgba(0, 0, 0, 0.45)); }
   .ja-bon::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 7px; margin-bottom: -1px; background: conic-gradient(from 135deg at top, #0000, #FFF1D6 1deg 89deg, #0000 90deg) 50% 0/14px 100%; }
@@ -3685,6 +3700,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .ja a:focus-visible, .ja-x:focus-visible, .jp a:focus-visible, .jp button:focus-visible { outline: 3px solid #9A6704; outline-offset: 2px; }
   body.lecture-carte .ja, body.devis-visible .ja { visibility: hidden; }
   @media (max-width: 700px) { .ja { bottom: calc(var(--barre-bas, 76px)); } }
+  @media (max-width: 359px) { .ja-bon .ja-t { font-size: 27px; } .ja-bon .ja-go { min-width: 92px; } }
   @media (min-width: 701px) { .ja { left: auto; right: 24px; width: 444px; } }
   /* ——— le grand pop-up (variante) ——— */
   .jp { border: 0; padding: 0; background: none; width: min(380px, calc(100% - 32px)); max-width: none; margin: auto; overflow: visible; color-scheme: light; } .jp::backdrop { background: rgba(12, 11, 11, 0.78); }
