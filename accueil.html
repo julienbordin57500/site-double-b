@@ -1738,7 +1738,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
         bon.querySelector('h3').textContent = j.jour || bon.querySelector('h3').textContent;
         bon.querySelector('.ticket > p').textContent = j.plat;
         bon.querySelector('.ticket-bas .prix').textContent = ferie ? 'Fermé' : (j.prix || '11,50 €');
-        bon.querySelector('.ticket-bas .cachet').textContent = ferie ? 'Férié' : 'Fait maison';
+        var tampon = bon.querySelector('.ticket-bas .cachet'); tampon.textContent = ferie ? (j.cachet != null ? j.cachet : 'Férié') : 'Fait maison'; tampon.hidden = !tampon.textContent;
       });
       // Le plat du jour (ou celui de demain) en haut de l'accueil, seulement si semaine.json correspond bien à cette semaine
       var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

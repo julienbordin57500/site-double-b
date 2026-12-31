@@ -1,10 +1,10 @@
 {
   "semaine": "Du 28 décembre 2026 au 1er janvier 2027",
   "jours": [
-    { "jour":  "Lundi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
-    { "jour":  "Mardi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
-    { "jour":  "Mercredi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
-    { "jour":  "Jeudi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
-    { "jour":  "Vendredi", "plat":  "Belle année 2027 ! On est encore en vacances, les fourneaux se rallument lundi 4 janvier.", "ferie":  true }
+    { "jour":  "Lundi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true, "cachet": "" },
+    { "jour":  "Mardi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true, "cachet": "" },
+    { "jour":  "Mercredi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true, "cachet": "" },
+    { "jour":  "Jeudi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true, "cachet": "" },
+    { "jour":  "Vendredi", "plat":  "Belle année 2027 ! On est encore en vacances, les fourneaux se rallument lundi 4 janvier.", "ferie":  true, "cachet": "" }
   ]
 }
