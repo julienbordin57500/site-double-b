@@ -963,9 +963,9 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
   .mystere { display: none; }
   .mois.attente .mystere { display: block; position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 4 / 5; border-radius: 30px; background: #1A120B; box-shadow: 0 0 0 1px color-mix(in srgb, var(--neon-mois) 40%, transparent), 0 0 90px -20px color-mix(in srgb, var(--neon-mois) 45%, transparent); }
   .mystere svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .my-q { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 700 66cqw/0.8 var(--f-titre); color: #FFF3C4; text-shadow: 0 0 2px #fff, 0 0 12px #F7B32F, 0 0 30px #F7B32F, 0 0 70px rgba(247, 179, 47, 0.55); }
+  .my-q { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 700 min(58vw, 250px)/0.8 var(--f-titre); font-size: 66cqw; color: #FFF3C4; text-shadow: 0 0 2px #fff, 0 0 12px #F7B32F, 0 0 30px #F7B32F, 0 0 70px rgba(247, 179, 47, 0.55); }
   .my-q.allume { animation: gresille 2.2s steps(1) 1; } /* le néon grésille une seule fois, à l'arrivée */
-  .my-dit { position: absolute; left: 0; right: 0; bottom: 5.2%; text-align: center; font: 700 7.4cqw/1.1 var(--f-titre); letter-spacing: -0.02em; color: #FFF1D6; }
+  .my-dit { position: absolute; left: 0; right: 0; bottom: 5.2%; text-align: center; font: 700 min(6.6vw, 28px)/1.1 var(--f-titre); font-size: 7.4cqw; letter-spacing: -0.02em; color: #FFF1D6; }
   .mois.attente .visuel img, .mois.attente .sceau, .mois.attente .macaron, .mois.attente .pratique-mois span:first-child { display: none; }
   .secret { display: none; }
   .mois.attente .secret { display: grid; margin: 0; max-width: 26em; }
@@ -1720,40 +1720,40 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
       <div class="rail-semaine revele">
         <div class="tringle" aria-hidden="true"></div>
         <div class="jours" id="jours">
-        <div class="jour" data-jour="1" style="--c:#F08A12"><div class="ticket">
+        <div class="jour ferie" data-jour="1" style="--c:#F08A12"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 01</span><span>Midi</span></div>
           <h3>Lundi</h3>
-          <p>Poulet à la coréenne, riz cantonais</p>
-          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
+          <p>Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.</p>
+          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet" hidden></span></div>
         </div></div>
-        <div class="jour" data-jour="2" style="--c:#E5483B"><div class="ticket">
+        <div class="jour ferie" data-jour="2" style="--c:#E5483B"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 02</span><span>Midi</span></div>
           <h3>Mardi</h3>
-          <p>Tartiflette, salade de saison</p>
-          <div class="ticket-bas"><span class="prix">11,50 €</span><span class="cachet">Fait maison</span></div>
+          <p>Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.</p>
+          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet" hidden></span></div>
         </div></div>
-        <div class="jour" data-jour="3" style="--c:#4E9F3D"><div class="ticket">
+        <div class="jour ferie" data-jour="3" style="--c:#4E9F3D"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 03</span><span>Midi</span></div>
           <h3>Mercredi</h3>
-          <p>Estouffade de marcassin au cacao, spätzle du chef à la truffe</p>
-          <div class="ticket-bas"><span class="prix">14,50 €</span><span class="cachet">Fait maison</span></div>
+          <p>Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.</p>
+          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet" hidden></span></div>
         </div></div>
         <div class="jour ferie" data-jour="4" style="--c:#1E9AA8"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 04</span><span>Midi</span></div>
           <h3>Jeudi</h3>
-          <p>Veille de Noël (24 décembre) : le restaurant est fermé</p>
-          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet">Férié</span></div>
+          <p>Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.</p>
+          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet" hidden></span></div>
         </div></div>
         <div class="jour ferie" data-jour="5" style="--c:#D9418C"><div class="ticket">
           <span class="pastille">Aujourd'hui</span>
           <div class="ticket-haut"><span>Bon n° 05</span><span>Midi</span></div>
           <h3>Vendredi</h3>
-          <p>Noël (25 décembre) : le restaurant est fermé</p>
-          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet">Férié</span></div>
+          <p>Belle année 2027 ! On est encore en vacances, les fourneaux se rallument lundi 4 janvier.</p>
+          <div class="ticket-bas"><span class="prix">Fermé</span><span class="cachet" hidden></span></div>
         </div></div>
         </div>
       </div>
@@ -3121,7 +3121,7 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     <a href="https://www.facebook.com/profile.php?id=100083662848039" target="_blank" rel="noopener">Facebook</a>
     <a href="https://www.instagram.com/double_b__57730/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.doubleb-folschviller.fr/mentions-legales-doubleb/">Mentions légales</a>
-    <span>© 2026 Double B · Tous droits réservés</span>
+    <span>© <span id="annee">2026</span> Double B · Tous droits réservés</span>
   </div>
 </footer>
 
@@ -3436,7 +3436,9 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
     allumer.unobserve(el);
   }), { threshold: 0.45 });
   allumer.observe($('#pied'));
+  $('#annee').textContent = new Date().getFullYear();
   if ($('.my-q')) allumer.observe($('.my-q'));
+  if ($('#enseigne')) allumer.observe($('#enseigne'));
 
   // ——— 4. Couleur de la barre du navigateur (crème comme la barre du haut, nuit quand le menu est ouvert) ———
   const couleurBarre = (() => { let m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } return (c) => m.setAttribute('content', c); })();
@@ -3696,12 +3698,12 @@ l0 429 -25 11 c-18 8 -106 12 -270 12 l-245 0 -16 -25z m1223 -1305 c35 -14
 /* Envoi des réponses : une fonction de la base vérifie tout (dates, doublons, robots) et ne dit jamais si c'est juste. La clé ci-dessous est la clé publique. */
 (function () {
   var arrivee = Date.now(), dits = { deja: 'Ce numéro a déjà joué.', fini: 'Le jeu est terminé.', pas_encore: 'Le jeu n’a pas encore commencé.', trop: 'Trop d’envois d’un coup. Réessayez dans une heure.', tel: 'Il faut un numéro de mobile valable.', prenom: 'Écrivez votre prénom.', accord: 'Cochez la case du règlement pour jouer.', reponses: 'Il faut au moins une réponse pour jouer.', robot: 'Attendez quelques secondes et réessayez.' };
-  window.BM_ENVOI = function (d) {
+  window.BM_ENVOI = function (d, encore) {
     var stop = window.AbortController ? new AbortController() : null, m = stop && setTimeout(function () { stop.abort(); }, 15000);
     return fetch('https://kokjumjhpasxxxrpspng.supabase.co/rest/v1/rpc/jeu_jouer', { method: 'POST', signal: stop ? stop.signal : undefined, headers: { apikey: 'sb_publishable_HIJXH1eJ_CP-A4G3AecDKg_NbBUD0m2', 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_prenom: d.prenom, p_tel: d.tel, p_reponses: d.reponses, p_accord: true, p_piege: d.piege || '', p_secondes: Math.min(86400, Math.round((Date.now() - arrivee) / 1000)) }) })
       .then(function (r) { if (!r.ok) throw {}; return r.json(); })
-      .then(function (x) { clearTimeout(m); if (!x || !x.ok) throw { dit: dits[x && x.code] }; if (window.compterStat) window.compterStat('jeu-envoye', 'Réponses du jeu envoyées'); });
+      .then(function (x) { clearTimeout(m); if (x && x.code === 'trop' && !encore) return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return window.BM_ENVOI(d, true); }); if (!x || !x.ok) throw { dit: dits[x && x.code] }; if (window.compterStat) window.compterStat('jeu-envoye', 'Réponses du jeu envoyées'); });
   };
 })();
 
@@ -3781,7 +3783,9 @@ var BM_ENIGMES = ['Fondue, mais pas savoyarde', 'On la dit belge', 'Des petits d
   function sortir() {
     if (!ja.hidden || scrollY > innerHeight * 0.6 || document.querySelector('dialog[open]')) return;
     if (window.JEU_POPUP) { var jp = $('jp'); jp.showModal(); if (!calme) jp.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); ecris('doubleb-jeu-bon', jour); return; }
-    var barre = document.querySelector('.actions-mobile'); if (barre && barre.offsetHeight) ja.style.setProperty('--barre-bas', barre.offsetHeight + 'px');
+    var barre = document.querySelector('.actions-mobile'), ck = document.getElementById('cookie-notice');
+    function sol() { var c = ck && ck.classList.contains('cookie-notice-visible') ? ck.offsetHeight : 0; ja.style.bottom = Math.max(barre ? barre.offsetHeight : 0, c) + 'px'; }
+    sol(); if (ck && window.MutationObserver) new MutationObserver(function () { var a = parseFloat(ja.style.bottom); sol(); var e = a - parseFloat(ja.style.bottom); if (e > 0 && !calme && !ja.hidden) ja.animate([{ transform: 'translateY(' + -e + 'px)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' }); }).observe(ck, { attributes: true, attributeFilter: ['class'] });
     ja.hidden = false; ecris('doubleb-jeu-bon', jour);
     if (!calme) { var L = [[0, 104], [0.16, 76], [0.24, 76], [0.42, 48], [0.5, 48], [0.7, 20], [0.78, 20], [1, 0]]; anim = ja.firstElementChild.animate(L.map(function (l) { return { offset: l[0], transform: 'translateY(' + l[1] + '%)' }; }), { duration: 1150, easing: 'linear' }); }      // ligne par ligne, comme l'imprimante de la cuisine
     new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); rentrer(); } }, { rootMargin: '0px 0px -45% 0px' }).observe(sec);
