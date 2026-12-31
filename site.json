@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-22",
+  "maj": "2026-12-31",
   "note": "Lu par la page d'accueil du site (sans WordPress). Tenu par l'agent « Site internet » du Passe.",
   "annonce": [
     {
@@ -9,6 +9,10 @@
     }
   ],
   "burger": {
+    "mystere": true,
+    "aide": "Burger mystère affiché (« Disponible prochainement »). Pour lancer le nouveau burger : remplacer tout ce bloc par le vrai (même forme que burger_precedent, avec depuis et photo), sans la ligne mystere."
+  },
+  "burger_precedent": {
     "depuis": "2026-12-01",
     "nom_mois": "Décembre",
     "accroche": "Le homard façon street-food thaï : brioche toastée, mayo sriracha et salsa mangue, pour finir l'année en beauté.",
