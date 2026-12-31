@@ -1,10 +1,10 @@
 {
-  "semaine": "Du 21 au 25 décembre 2026",
+  "semaine": "Du 28 décembre 2026 au 1er janvier 2027",
   "jours": [
-    { "jour":  "Lundi", "plat":  "Poulet à la coréenne, riz cantonais", "prix":  "11,50 €" },
-    { "jour":  "Mardi", "plat":  "Tartiflette, salade de saison", "prix":  "11,50 €" },
-    { "jour":  "Mercredi", "plat":  "Estouffade de marcassin au cacao, spätzle du chef à la truffe", "prix":  "14,50 €" },
-    { "jour":  "Jeudi", "plat":  "Veille de Noël (24 décembre) : le restaurant est fermé", "ferie":  true },
-    { "jour":  "Vendredi", "plat":  "Noël (25 décembre) : le restaurant est fermé", "ferie":  true }
+    { "jour":  "Lundi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
+    { "jour":  "Mardi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
+    { "jour":  "Mercredi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
+    { "jour":  "Jeudi", "plat":  "Les fourneaux sont éteints, on est en vacances ! On les rallume lundi 4 janvier.", "ferie":  true },
+    { "jour":  "Vendredi", "plat":  "Belle année 2027 ! On est encore en vacances, les fourneaux se rallument lundi 4 janvier.", "ferie":  true }
   ]
 }
